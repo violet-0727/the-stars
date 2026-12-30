@@ -1,0 +1,114 @@
+{
+ "bundle": "icon-2.unity3d",
+ "items": [
+  {
+   "kind": "avatars",
+   "id": "14001",
+   "file": "/game/avatars/head_14001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11103",
+   "file": "/game/avatars/head_11103.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "npc16101",
+   "file": "/game/avatars/head_npc16101.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "15901",
+   "file": "/game/avatars/head_15901.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "9102",
+   "file": "/game/avatars/head_9102.png",
+   "variant": "L",
+   "width": 140,
+   "height": 152,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "12502",
+   "file": "/game/avatars/head_12502.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "14401",
+   "file": "/game/avatars/head_14401.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "15502",
+   "file": "/game/avatars/head_15502.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11301",
+   "file": "/game/avatars/head_11301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "13101",
+   "file": "/game/avatars/head_13101.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "npc13301",
+   "file": "/game/avatars/head_npc13301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "14703",
+   "file": "/game/avatars/head_14703.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d"
+  }
+ ],
+ "errors": []
+}

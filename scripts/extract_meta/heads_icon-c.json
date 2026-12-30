@@ -1,0 +1,105 @@
+{
+ "bundle": "icon-c.unity3d",
+ "items": [
+  {
+   "kind": "avatars",
+   "id": "11402",
+   "file": "/game/avatars/head_11402.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "13502",
+   "file": "/game/avatars/head_13502.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "12701",
+   "file": "/game/chibis/chibi_12701.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "14302",
+   "file": "/game/avatars/head_14302.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11302",
+   "file": "/game/avatars/head_11302.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "12001",
+   "file": "/game/avatars/head_12001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "13302",
+   "file": "/game/avatars/head_13302.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "12301",
+   "file": "/game/avatars/head_12301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "13902",
+   "file": "/game/avatars/head_13902.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "11201",
+   "file": "/game/chibis/chibi_11201.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-c.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11601",
+   "file": "/game/avatars/head_11601.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-c.unity3d"
+  }
+ ],
+ "errors": []
+}

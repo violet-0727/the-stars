@@ -127,3 +127,69 @@ ipcMain.handle('save-screenshot', async (event, dirPath, fileName, content) => {
   fs.writeFileSync(filePath, content, 'utf-8');
   return filePath;
 });
+
+// Export a project file (HTML / Markdown / ssp) to a user-chosen path
+ipcMain.handle('export-file', async (event, options) => {
+  const {
+    fileName = 'heartlink-export',
+    content = '',
+    filterName = '导出文件',
+    extensions = [],
+  } = options || {};
+  const cleanExtensions = Array.from(extensions)
+    .map(ext => String(ext).replace(/^\./, '').trim())
+    .filter(Boolean);
+  const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
+    defaultPath: fileName,
+    filters: cleanExtensions.length > 0
+      ? [{ name: filterName, extensions: cleanExtensions }]
+      : undefined,
+  });
+  if (canceled || !filePath) return null;
+  fs.writeFileSync(filePath, content, 'utf-8');
+  return filePath;
+});
+
+// Proxy an OpenAI-compatible chat completion request from the renderer.
+// Running the request in the main process avoids browser CORS restrictions.
+ipcMain.handle('ai-chat', async (event, options) => {
+  const { url, apiKey = '', body, timeoutMs = 60000 } = options || {};
+  let target;
+  try {
+    target = new URL(String(url));
+  } catch {
+    return { ok: false, status: 0, error: 'API 地址无效' };
+  }
+  if (!/^https?:$/.test(target.protocol)) {
+    return { ok: false, status: 0, error: '仅支持 http/https 的 API 地址' };
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), Number(timeoutMs) || 60000);
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    const key = typeof apiKey === 'string' ? apiKey.trim() : '';
+    if (key) headers.Authorization = `Bearer ${key}`;
+    const response = await fetch(target.toString(), {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body || {}),
+      signal: controller.signal,
+    });
+    const text = await response.text();
+    let data = null;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = null;
+    }
+    return { ok: response.ok, status: response.status, data, text };
+  } catch (error) {
+    return {
+      ok: false,
+      status: 0,
+      error: error && error.name === 'AbortError' ? '请求超时' : String((error && error.message) || error),
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+});

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ProjectData, Contact, Announcement, AppSettings, defaultSettings } from './types';
+import { ProjectData, Contact, AppSettings, defaultSettings } from './types';
+import { ANNOUNCEMENTS } from './announcements';
 import Toolbar from './components/Toolbar';
 import ContactsPanel from './components/ContactsPanel';
 import ChatPanel from './components/ChatPanel';
@@ -7,7 +8,12 @@ import CharacterPanel from './components/CharacterPanel';
 import PreviewPanel from './components/PreviewPanel';
 import ScreenshotPanel from './components/ScreenshotPanel';
 import SettingsPanel from './components/SettingsPanel';
+import InvitePanel from './components/InvitePanel';
+import ExportPanel from './components/ExportPanel';
+import AiPanel from './components/AiPanel';
 import Modals from './components/Modals';
+import { isNativeAndroid } from './platform/nativeHost';
+import { pickSspFile, shareProjectSspAndroid } from './platform/androidProjectFile';
 
 declare global {
   interface Window {
@@ -21,48 +27,34 @@ declare global {
       confirmClose?: (shouldClose: boolean) => void;
       selectDirectory?: () => Promise<string | null>;
       saveScreenshot?: (dirPath: string, fileName: string, content: string) => Promise<string>;
+      exportFile?: (options: {
+        fileName: string;
+        content: string;
+        filterName?: string;
+        extensions?: string[];
+      }) => Promise<string | null>;
+      aiChat?: (options: {
+        url: string;
+        apiKey: string;
+        body: Record<string, unknown>;
+        timeoutMs?: number;
+      }) => Promise<{ ok: boolean; status: number; data?: any; text?: string; error?: string }>;
     }
   }
 }
 
 const initialData: ProjectData = {
   contacts: [],
-  chats: {}
+  chats: {},
+  invitations: [],
 };
 
-// Hardcoded announcements - read-only, published by software authors
-const ANNOUNCEMENTS: Announcement[] = [
-  {
-    id: 'announce_1',
-    title: '欢迎使用',
-    content: `欢迎大家使用 Heart Link！
-本软件为《星塔旅人》聊天系统主题二创工具，仅用于同人创作与兴趣交流。
-
-📜 使用公约
-
-1. 文明交流，友善互动，尊重游戏原作与角色。
-2. 禁止引战、人身攻击、恶意玩梗及违规内容。
-3. 尊重原创，禁止抄袭、盗用他人二创成果。
-4. 内容遵守平台规范，共同维护良好创作氛围。
-5. 本软件为同人二创，非官方应用，仅供兴趣使用。
-
-愿以心意相连，共创属于我们的星塔故事。`,
-    avatar: '/avatars/琥珀.png',
-    avatarName: '琥珀',
-    pinned: true,
-  },
-  {
-    id: 'announce_2',
-    title: '联系我们',
-    content: `- 邮箱：1343807478@qq.com / 2799902706@qq.com
-- Bilibili：https://space.bilibili.com/699093611?spm_id_from=333.1007.0.0
-
-愿以心意相连，共创属于我们的星塔故事。`,
-    avatar: '/avatars/鸢尾.png',
-    avatarName: '鸢尾',
-    pinned: false,
-  },
-];
+/** 兼容旧版 .ssp：缺少 invitations 字段时补成空数组。 */
+const normalizeProjectData = (data: any): ProjectData => ({
+  contacts: Array.isArray(data?.contacts) ? data.contacts : [],
+  chats: data?.chats && typeof data.chats === 'object' ? data.chats : {},
+  invitations: Array.isArray(data?.invitations) ? data.invitations : [],
+});
 
 export default function App() {
   const [projectData, setProjectData] = useState<ProjectData>(initialData);
@@ -70,10 +62,10 @@ export default function App() {
   const [currentTab, setCurrentTab] = useState<'messages' | 'groups' | 'channels'>('groups');
   const [activeTool, setActiveTool] = useState<string>('chat');
   const [settings, setSettings] = useState<AppSettings>(defaultSettings);
+  const [aiTab, setAiTab] = useState<'api' | 'cards'>('api');
 
   // Modal states
   const [addContactModal, setAddContactModal] = useState(false);
-  const [choiceModal, setChoiceModal] = useState(false);
   
   // Context Menu state
   const [contextMenu, setContextMenu] = useState<{show: boolean, x: number, y: number, target: any} | null>(null);
@@ -90,11 +82,29 @@ export default function App() {
   const projectDataRef = useRef(projectData);
 
   // Panel transition state
-  const [panelTransition, setPanelTransition] = useState<'chat' | 'characters' | 'preview' | 'screenshot' | 'settings'>('chat');
+  const [panelTransition, setPanelTransition] = useState<'chat' | 'characters' | 'invite' | 'ai' | 'preview' | 'screenshot' | 'export' | 'settings'>('chat');
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   // Save close confirmation modal
   const [showCloseConfirm, setShowCloseConfirm] = useState(false);
+
+  const hasUnsavedChangesRef = useRef(hasUnsavedChanges);
+  const showCloseConfirmRef = useRef(showCloseConfirm);
+  useEffect(() => {
+    hasUnsavedChangesRef.current = hasUnsavedChanges;
+  }, [hasUnsavedChanges]);
+  useEffect(() => {
+    showCloseConfirmRef.current = showCloseConfirm;
+  }, [showCloseConfirm]);
+
+  useEffect(() => {
+    if (isNativeAndroid()) {
+      document.documentElement.classList.add('native-android');
+    }
+    return () => {
+      document.documentElement.classList.remove('native-android');
+    };
+  }, []);
 
   // Keep ref up to date
   useEffect(() => {
@@ -148,20 +158,29 @@ export default function App() {
         [c3.id]: [],
         [c4.id]: [],
         [c5.id]: []
-      }
+      },
+      invitations: [],
     });
     setHasUnsavedChanges(false);
   }, []);
 
   // ===== Save functionality =====
-  const saveProject = useCallback(() => {
+  const saveProject = useCallback(async () => {
     if (window.electronAPI) {
-      window.electronAPI.saveProject(projectDataRef.current).then((result: string | null) => {
-        if (result) {
-          setHasUnsavedChanges(false);
-          showToast('项目已保存');
-        }
-      });
+      const result = await window.electronAPI.saveProject(projectDataRef.current);
+      if (result) {
+        setHasUnsavedChanges(false);
+        showToast('项目已保存');
+      }
+    } else if (isNativeAndroid()) {
+      try {
+        await shareProjectSspAndroid(projectDataRef.current);
+        setHasUnsavedChanges(false);
+        showToast('已打开系统分享，可将 .ssp 保存到文件或发送给其它应用');
+      } catch (e) {
+        console.error(e);
+        showToast('导出失败，请重试', 2000);
+      }
     } else {
       const data = JSON.stringify(projectDataRef.current, null, 2);
       const blob = new Blob([data], { type: 'application/json' });
@@ -174,6 +193,26 @@ export default function App() {
       setHasUnsavedChanges(false);
       showToast('项目已保存');
     }
+  }, []);
+
+  const openProject = useCallback(async () => {
+    if (window.electronAPI?.loadProject) {
+      const loaded = await window.electronAPI.loadProject();
+      if (loaded?.data) {
+        setProjectData(normalizeProjectData(loaded.data));
+        setActiveContactId(null);
+        setHasUnsavedChanges(false);
+        showToast('工程已打开');
+      }
+      return;
+    }
+    if (!isNativeAndroid()) return;
+    const data = await pickSspFile();
+    if (!data) return;
+    setProjectData(normalizeProjectData(data));
+    setActiveContactId(null);
+    setHasUnsavedChanges(false);
+    showToast('工程已打开');
   }, []);
 
   // ===== Auto-save every 3 minutes =====
@@ -220,6 +259,32 @@ export default function App() {
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [hasUnsavedChanges]);
 
+  // Android 系统返回键：未保存则提示，否则退出
+  useEffect(() => {
+    if (!isNativeAndroid()) return;
+    let cancelled = false;
+    let listener: { remove: () => Promise<void> } | undefined;
+    void import('@capacitor/app').then(async ({ App }) => {
+      if (cancelled) return;
+      listener = await App.addListener('backButton', () => {
+        if (showCloseConfirmRef.current) {
+          setShowCloseConfirm(false);
+          return;
+        }
+        if (hasUnsavedChangesRef.current) {
+          setShowCloseConfirm(true);
+          return;
+        }
+        void App.exitApp();
+      });
+      if (cancelled) void listener.remove();
+    });
+    return () => {
+      cancelled = true;
+      void listener?.remove();
+    };
+  }, []);
+
   // ===== Keyboard shortcuts =====
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -247,12 +312,6 @@ export default function App() {
 
   // ===== Tool switching with animations =====
   const handleSwitchTool = (tool: string) => {
-    // Export: show toast only
-    if (tool === 'export') {
-      showToast('暂未制作，敬请等待', 1000);
-      return;
-    }
-
     // Save: trigger save
     if (tool === 'save') {
       saveProject();
@@ -260,10 +319,13 @@ export default function App() {
     }
 
     // Determine panel type from tool
-    let targetPanel: 'chat' | 'characters' | 'preview' | 'screenshot' | 'settings';
+    let targetPanel: 'chat' | 'characters' | 'invite' | 'ai' | 'preview' | 'screenshot' | 'export' | 'settings';
     if (tool === 'characters') targetPanel = 'characters';
+    else if (tool === 'invite') targetPanel = 'invite';
+    else if (tool === 'ai') targetPanel = 'ai';
     else if (tool === 'preview') targetPanel = 'preview';
     else if (tool === 'screenshot') targetPanel = 'screenshot';
+    else if (tool === 'export') targetPanel = 'export';
     else if (tool === 'settings') targetPanel = 'settings';
     else targetPanel = 'chat';
 
@@ -278,6 +340,11 @@ export default function App() {
     }, 250); // half of transition duration
   };
 
+  const openAITool = (tab: 'api' | 'cards' = 'api') => {
+    setAiTab(tab);
+    handleSwitchTool('ai');
+  };
+
   const windowAction = (action: 'minimize' | 'maximize' | 'close') => {
     if (window.electronAPI) {
       if (action === 'minimize') window.electronAPI.windowMinimize();
@@ -289,6 +356,9 @@ export default function App() {
           window.electronAPI.windowClose();
         }
       }
+    } else if (isNativeAndroid() && action === 'close') {
+      if (hasUnsavedChanges) setShowCloseConfirm(true);
+      else void import('@capacitor/app').then(({ App }) => App.exitApp());
     }
   };
 
@@ -336,6 +406,26 @@ export default function App() {
             />
           </div>
         );
+      case 'invite':
+        return (
+          <div className={`panel-container ${transitionClass}`}>
+            <InvitePanel
+              projectData={projectData}
+              setProjectData={setProjectData}
+              setActiveContactId={setActiveContactId}
+              setCurrentTab={setCurrentTab}
+              goToChat={() => handleSwitchTool('chat')}
+              goToCharacters={() => handleSwitchTool('characters')}
+              goToAI={(tab) => openAITool(tab)}
+            />
+          </div>
+        );
+      case 'ai':
+        return (
+          <div className={`panel-container ${transitionClass}`}>
+            <AiPanel projectData={projectData} tab={aiTab} onTabChange={setAiTab} />
+          </div>
+        );
       case 'preview':
         return (
           <div className={`panel-container ${transitionClass}`}>
@@ -343,6 +433,7 @@ export default function App() {
               projectData={projectData}
               activeContactId={activeContactId}
               settings={settings}
+              setSettings={setSettings}
             />
           </div>
         );
@@ -365,10 +456,16 @@ export default function App() {
             />
           </div>
         );
+      case 'export':
+        return (
+          <div className={`panel-container ${transitionClass}`}>
+            <ExportPanel projectData={projectData} />
+          </div>
+        );
       case 'chat':
       default:
         return (
-          <div className={`panel-container ${transitionClass}`}>
+          <div className={`panel-container chat-panel-container ${activeContactId ? 'has-active-chat' : ''} ${transitionClass}`}>
             <ContactsPanel 
               projectData={projectData} 
               activeContactId={activeContactId}
@@ -382,7 +479,6 @@ export default function App() {
               projectData={projectData}
               setProjectData={setProjectData}
               activeContactId={activeContactId}
-              setChoiceModal={setChoiceModal}
               setContextMenu={setContextMenu}
               setActiveContactId={setActiveContactId}
               editModalTrigger={editModalTrigger}
@@ -411,6 +507,34 @@ export default function App() {
           <span>&#9734;</span> 心链 Heart Link
           {hasUnsavedChanges && <span className="unsaved-dot" title="有未保存的更改">●</span>}
         </div>
+        <div className="titlebar-ai">
+          <button
+            type="button"
+            className={`titlebar-ai-btn ${activeTool === 'ai' && aiTab === 'api' ? 'active' : ''}`}
+            onClick={() => openAITool('api')}
+            title="配置 AI API 接入"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/>
+              <line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/>
+              <line x1="4" y1="18" x2="20" y2="18"/><circle cx="7" cy="18" r="2"/>
+            </svg>
+            <span>API 设置</span>
+          </button>
+          <button
+            type="button"
+            className={`titlebar-ai-btn ${activeTool === 'ai' && aiTab === 'cards' ? 'active' : ''}`}
+            onClick={() => openAITool('cards')}
+            title="编辑、导入和分享角色卡"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="5" width="18" height="14" rx="3"/>
+              <circle cx="8.5" cy="10.5" r="1.5"/>
+              <path d="M21 15l-5-4-7 6"/>
+            </svg>
+            <span>角色卡</span>
+          </button>
+        </div>
         <div className="titlebar-controls">
           <button className="titlebar-btn" onClick={() => windowAction('minimize')}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -428,7 +552,8 @@ export default function App() {
         <Toolbar 
           activeTool={activeTool} 
           switchTool={handleSwitchTool} 
-          saveProject={saveProject} 
+          saveProject={saveProject}
+          onOpenProject={isNativeAndroid() && !window.electronAPI ? openProject : undefined}
         />
         {renderPanels()}
       </div>
@@ -438,8 +563,6 @@ export default function App() {
         setProjectData={setProjectData}
         addContactModal={addContactModal}
         setAddContactModal={setAddContactModal}
-        choiceModal={choiceModal}
-        setChoiceModal={setChoiceModal}
         activeContactId={activeContactId}
         setActiveContactId={setActiveContactId}
         setCurrentTab={setCurrentTab}
@@ -453,7 +576,11 @@ export default function App() {
             <>
               <button className="ctx-item" onClick={() => {
                 const msg = projectData.chats[activeContactId!][contextMenu.target.idx];
-                setEditModalTrigger({ idx: contextMenu.target.idx, content: msg.content || '' });
+                if (msg?.type === 'choice') {
+                  window.dispatchEvent(new CustomEvent('openChoiceEditor', { detail: { idx: contextMenu.target.idx } }));
+                } else {
+                  setEditModalTrigger({ idx: contextMenu.target.idx, content: msg?.content || '' });
+                }
                 setContextMenu(null);
               }}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
@@ -563,17 +690,24 @@ export default function App() {
                 setHasUnsavedChanges(false);
                 if (window.electronAPI) {
                   window.electronAPI.windowClose();
+                } else if (isNativeAndroid()) {
+                  void import('@capacitor/app').then(({ App }) => App.exitApp());
                 }
               }}>不保存</button>
               <button className="modal-btn cancel" onClick={() => setShowCloseConfirm(false)}>取消</button>
               <button className="modal-btn confirm" onClick={() => {
-                saveProject();
-                setShowCloseConfirm(false);
-                setTimeout(() => {
+                void (async () => {
+                  await saveProject();
+                  setShowCloseConfirm(false);
                   if (window.electronAPI) {
-                    window.electronAPI.windowClose();
+                    setTimeout(() => {
+                      window.electronAPI!.windowClose();
+                    }, 500);
+                  } else if (isNativeAndroid()) {
+                    const { App } = await import('@capacitor/app');
+                    void App.exitApp();
                   }
-                }, 500);
+                })();
               }}>保存并退出</button>
             </div>
           </div>

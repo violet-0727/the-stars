@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppSettings } from '../types';
+import { useGameCatalog } from '../gameCatalog';
 
 interface SettingsPanelProps {
   settings: AppSettings;
@@ -16,6 +17,11 @@ const FONT_OPTIONS = [
 ];
 
 export default function SettingsPanel({ settings, setSettings }: SettingsPanelProps) {
+  const gameCatalog = useGameCatalog();
+  const backgrounds = gameCatalog?.backgrounds || [];
+  const sceneBackgrounds = backgrounds.filter((item) => item.type === 'scene');
+  const landmarkBackgrounds = backgrounds.filter((item) => item.type === 'landmark');
+
   const updateSetting = <K extends keyof AppSettings>(key: K, value: AppSettings[K]) => {
     setSettings({ ...settings, [key]: value });
   };
@@ -70,6 +76,68 @@ export default function SettingsPanel({ settings, setSettings }: SettingsPanelPr
                 />
               </div>
             </div>
+
+            {backgrounds.length > 0 && (
+              <div className="settings-bg-library">
+                <div className="settings-bg-head">
+                  <div className="settings-bg-head-copy">
+                    <span className="settings-item-name">游戏背景库</span>
+                    <span className="settings-item-desc">
+                      {sceneBackgrounds.length} 个场景背景 · {landmarkBackgrounds.length} 张地标图，点击即可设为背景
+                    </span>
+                  </div>
+                  {settings.backgroundImage && (
+                    <button
+                      type="button"
+                      className="settings-bg-clear"
+                      onClick={() => updateSetting('backgroundImage', '')}
+                    >
+                      清除背景
+                    </button>
+                  )}
+                </div>
+
+                {sceneBackgrounds.length > 0 && (
+                  <>
+                    <div className="settings-bg-subtitle">场景背景</div>
+                    <div className="settings-bg-grid scenes">
+                      {sceneBackgrounds.map((background) => (
+                        <button
+                          key={background.id}
+                          type="button"
+                          className={`settings-bg-card ${settings.backgroundImage === background.file ? 'active' : ''}`}
+                          onClick={() => updateSetting('backgroundImage', background.file)}
+                          title={`使用场景背景：${background.name}`}
+                        >
+                          <img src={background.file} alt={background.name} loading="lazy" />
+                          <span className="settings-bg-name">{background.name}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+
+                {landmarkBackgrounds.length > 0 && (
+                  <>
+                    <div className="settings-bg-subtitle">地标图</div>
+                    <div className="settings-bg-grid landmarks">
+                      {landmarkBackgrounds.map((background) => (
+                        <button
+                          key={background.id}
+                          type="button"
+                          className={`settings-bg-card ${settings.backgroundImage === background.file ? 'active' : ''}`}
+                          onClick={() => updateSetting('backgroundImage', background.file)}
+                          title={`使用地标图：${background.name}`}
+                        >
+                          <img src={background.file} alt={background.name} loading="lazy" />
+                          <span className="settings-bg-name">{background.name}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
 
             {/* 明暗模式 */}
             <div className="settings-item">
@@ -166,6 +234,48 @@ export default function SettingsPanel({ settings, setSettings }: SettingsPanelPr
                   <option value={2500}>2.5 秒</option>
                   <option value={3000}>3.0 秒</option>
                 </select>
+              </div>
+            </div>
+
+            <div className="settings-item">
+              <div className="settings-item-label">
+                <span className="settings-item-name">默认播放倍速</span>
+                <span className="settings-item-desc">自动播放时每秒推进的速度，也可以在预览页临时切换</span>
+              </div>
+              <div className="settings-item-control">
+                <select
+                  className="settings-select"
+                  value={settings.previewSpeed}
+                  onChange={e => updateSetting('previewSpeed', parseFloat(e.target.value))}
+                >
+                  <option value={0.5}>0.5 倍速</option>
+                  <option value={1}>1.0 倍速</option>
+                  <option value={1.5}>1.5 倍速</option>
+                  <option value={2}>2.0 倍速</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="settings-item">
+              <div className="settings-item-label">
+                <span className="settings-item-name">进入预览自动播放</span>
+                <span className="settings-item-desc">打开「预览播放」时立即从第一条消息开始自动播放</span>
+              </div>
+              <div className="settings-item-control">
+                <div className="settings-toggle-group">
+                  <button
+                    className={`settings-toggle-btn ${settings.autoPlayOnEnter ? 'active' : ''}`}
+                    onClick={() => updateSetting('autoPlayOnEnter', true)}
+                  >
+                    开启
+                  </button>
+                  <button
+                    className={`settings-toggle-btn ${!settings.autoPlayOnEnter ? 'active' : ''}`}
+                    onClick={() => updateSetting('autoPlayOnEnter', false)}
+                  >
+                    关闭
+                  </button>
+                </div>
               </div>
             </div>
           </div>

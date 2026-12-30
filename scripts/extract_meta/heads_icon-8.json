@@ -1,0 +1,114 @@
+{
+ "bundle": "icon-8.unity3d",
+ "items": [
+  {
+   "kind": "avatars",
+   "id": "12503",
+   "file": "/game/avatars/head_12503.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "14201",
+   "file": "/game/chibis/chibi_14201.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "11101",
+   "file": "/game/chibis/chibi_11101.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "npc16102",
+   "file": "/game/avatars/head_npc16102.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "10302",
+   "file": "/game/avatars/head_10302.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "13402",
+   "file": "/game/avatars/head_13402.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11603",
+   "file": "/game/avatars/head_11603.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "11401",
+   "file": "/game/chibis/chibi_11401.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "12003",
+   "file": "/game/avatars/head_12003.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "13201",
+   "file": "/game/chibis/chibi_13201.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "13204",
+   "file": "/game/avatars/head_13204.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-8.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "10303",
+   "file": "/game/avatars/head_10303.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-8.unity3d"
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,386 @@
+[
+ {
+  "name": "优叶",
+  "id": "13611",
+  "score": 50.334,
+  "secondId": "npc16101",
+  "secondScore": 53.017,
+  "margin": 2.684
+ },
+ {
+  "name": "冬香",
+  "id": "13401",
+  "score": 6.8,
+  "secondId": "14301",
+  "secondScore": 41.963,
+  "margin": 35.164
+ },
+ {
+  "name": "千都世",
+  "id": "14401",
+  "score": 20.724,
+  "secondId": "13304",
+  "secondScore": 41.172,
+  "margin": 20.448
+ },
+ {
+  "name": "卡娜丝",
+  "id": "12001",
+  "score": 10.188,
+  "secondId": "15503",
+  "secondScore": 42.163,
+  "margin": 31.975
+ },
+ {
+  "name": "卡西米拉",
+  "id": "10801",
+  "score": 6.57,
+  "secondId": "14403",
+  "secondScore": 50.899,
+  "margin": 44.329
+ },
+ {
+  "name": "埃利诺",
+  "id": "13701",
+  "score": 50.468,
+  "secondId": "13902",
+  "secondScore": 51.157,
+  "margin": 0.689
+ },
+ {
+  "name": "夏花",
+  "id": "13301",
+  "score": 10.37,
+  "secondId": "14401",
+  "secondScore": 43.089,
+  "margin": 32.719
+ },
+ {
+  "name": "多娜",
+  "id": "13001",
+  "score": 6.963,
+  "secondId": "11202",
+  "secondScore": 48.644,
+  "margin": 41.681
+ },
+ {
+  "name": "奥尔贝德",
+  "id": "13902",
+  "score": 52.393,
+  "secondId": "15901",
+  "secondScore": 56.166,
+  "margin": 3.773
+ },
+ {
+  "name": "密涅瓦",
+  "id": "13201",
+  "score": 7.294,
+  "secondId": "13202",
+  "secondScore": 55.324,
+  "margin": 48.03
+ },
+ {
+  "name": "小禾",
+  "id": "15601",
+  "score": 48.502,
+  "secondId": "12101",
+  "secondScore": 49.496,
+  "margin": 0.994
+ },
+ {
+  "name": "尘沙",
+  "id": "11201",
+  "score": 6.78,
+  "secondId": "16101",
+  "secondScore": 43.016,
+  "margin": 36.236
+ },
+ {
+  "name": "岭川",
+  "id": "11601",
+  "score": 23.549,
+  "secondId": "npc16101",
+  "secondScore": 47.387,
+  "margin": 23.838
+ },
+ {
+  "name": "师渺",
+  "id": "11301",
+  "score": 8.392,
+  "secondId": "16101",
+  "secondScore": 48.657,
+  "margin": 40.265
+ },
+ {
+  "name": "希娅",
+  "id": "15501",
+  "score": 22.568,
+  "secondId": "15503",
+  "secondScore": 36.582,
+  "margin": 14.015
+ },
+ {
+  "name": "星雁",
+  "id": "13403",
+  "score": 42.982,
+  "secondId": "11302",
+  "secondScore": 48.348,
+  "margin": 5.366
+ },
+ {
+  "name": "杏子",
+  "id": "12301",
+  "score": 5.478,
+  "secondId": "12302",
+  "secondScore": 36.888,
+  "margin": 31.41
+ },
+ {
+  "name": "枫",
+  "id": "13304",
+  "score": 71.329,
+  "secondId": "11903",
+  "secondScore": 71.551,
+  "margin": 0.222
+ },
+ {
+  "name": "格芮",
+  "id": "14901",
+  "score": 24.852,
+  "secondId": "14903",
+  "secondScore": 35.881,
+  "margin": 11.029
+ },
+ {
+  "name": "波西亚",
+  "id": "npc13301",
+  "score": 58.141,
+  "secondId": "11901",
+  "secondScore": 58.342,
+  "margin": 0.201
+ },
+ {
+  "name": "火垂",
+  "id": "11903",
+  "score": 61.097,
+  "secondId": "14401",
+  "secondScore": 67.622,
+  "margin": 6.526
+ },
+ {
+  "name": "焦糖",
+  "id": "14701",
+  "score": 24.894,
+  "secondId": "13701",
+  "secondScore": 43.54,
+  "margin": 18.646
+ },
+ {
+  "name": "特丽莎",
+  "id": "12701",
+  "score": 6.862,
+  "secondId": "13301",
+  "secondScore": 55.713,
+  "margin": 48.85
+ },
+ {
+  "name": "珀尔娜",
+  "id": "13611",
+  "score": 60.139,
+  "secondId": "13502",
+  "secondScore": 62.439,
+  "margin": 2.3
+ },
+ {
+  "name": "珂赛特",
+  "id": "14201",
+  "score": 14.977,
+  "secondId": "16101",
+  "secondScore": 54.427,
+  "margin": 39.45
+ },
+ {
+  "name": "琥珀",
+  "id": "10301",
+  "score": 6.666,
+  "secondId": "10802",
+  "secondScore": 48.326,
+  "margin": 41.659
+ },
+ {
+  "name": "璟麟",
+  "id": "11701",
+  "score": 6.453,
+  "secondId": "11702",
+  "secondScore": 38.993,
+  "margin": 32.54
+ },
+ {
+  "name": "科洛妮丝",
+  "id": "11801",
+  "score": 6.239,
+  "secondId": "15503",
+  "secondScore": 37.999,
+  "margin": 31.76
+ },
+ {
+  "name": "米娜",
+  "id": "17701",
+  "score": 57.638,
+  "secondId": "14002",
+  "secondScore": 58.667,
+  "margin": 1.029
+ },
+ {
+  "name": "紫槿",
+  "id": "12601",
+  "score": 12.845,
+  "secondId": "13501",
+  "secondScore": 44.931,
+  "margin": 32.086
+ },
+ {
+  "name": "红宝石",
+  "id": "14703",
+  "score": 45.428,
+  "secondId": "12303",
+  "secondScore": 49.818,
+  "margin": 4.39
+ },
+ {
+  "name": "维嘉尔",
+  "id": "12502",
+  "score": 73.672,
+  "secondId": "16002",
+  "secondScore": 74.196,
+  "margin": 0.524
+ },
+ {
+  "name": "缇莉娅",
+  "id": "10701",
+  "score": 6.447,
+  "secondId": "11205",
+  "secondScore": 43.534,
+  "margin": 37.087
+ },
+ {
+  "name": "翡冷翠",
+  "id": "11501",
+  "score": 53.222,
+  "secondId": "11502",
+  "secondScore": 56.854,
+  "margin": 3.633
+ },
+ {
+  "name": "花原",
+  "id": "11901",
+  "score": 6.14,
+  "secondId": "14401",
+  "secondScore": 46.331,
+  "margin": 40.191
+ },
+ {
+  "name": "花玲",
+  "id": "13611",
+  "score": 48.919,
+  "secondId": "11802",
+  "secondScore": 49.258,
+  "margin": 0.339
+ },
+ {
+  "name": "苍兰",
+  "id": "12501",
+  "score": 7.21,
+  "secondId": "10303",
+  "secondScore": 61.523,
+  "margin": 54.313
+ },
+ {
+  "name": "菈露",
+  "id": "15001",
+  "score": 28.688,
+  "secondId": "npc16101",
+  "secondScore": 45.32,
+  "margin": 16.632
+ },
+ {
+  "name": "蓝宝石",
+  "id": "13301",
+  "score": 48.015,
+  "secondId": "npc96601",
+  "secondScore": 51.442,
+  "margin": 3.427
+ },
+ {
+  "name": "蓝锥",
+  "id": "11903",
+  "score": 69.045,
+  "secondId": "14401",
+  "secondScore": 69.234,
+  "margin": 0.189
+ },
+ {
+  "name": "贝修丽娜",
+  "id": "15503",
+  "score": 48.4,
+  "secondId": "15901",
+  "secondScore": 48.672,
+  "margin": 0.272
+ },
+ {
+  "name": "贝缇丽",
+  "id": "14502",
+  "score": 59.244,
+  "secondId": "14203",
+  "secondScore": 59.669,
+  "margin": 0.425
+ },
+ {
+  "name": "赤霞",
+  "id": "14101",
+  "score": 22.219,
+  "secondId": "13502",
+  "secondScore": 51.419,
+  "margin": 29.2
+ },
+ {
+  "name": "达尔茜娅",
+  "id": "14403",
+  "score": 58.371,
+  "secondId": "14001",
+  "secondScore": 61.378,
+  "margin": 3.007
+ },
+ {
+  "name": "雾语",
+  "id": "13501",
+  "score": 5.272,
+  "secondId": "12601",
+  "secondScore": 44.426,
+  "margin": 39.154
+ },
+ {
+  "name": "青叶",
+  "id": "13611",
+  "score": 70.597,
+  "secondId": "14903",
+  "secondScore": 71.405,
+  "margin": 0.808
+ },
+ {
+  "name": "风影",
+  "id": "14301",
+  "score": 41.806,
+  "secondId": "15503",
+  "secondScore": 41.975,
+  "margin": 0.168
+ },
+ {
+  "name": "鸢尾",
+  "id": "11101",
+  "score": 6.428,
+  "secondId": "13611",
+  "secondScore": 44.875,
+  "margin": 38.448
+ }
+]

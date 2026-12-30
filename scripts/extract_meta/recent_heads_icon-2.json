@@ -1,0 +1,27 @@
+{
+ "bundle": "icon-2.unity3d",
+ "sourceStore": "patch",
+ "items": [
+  {
+   "kind": "avatars",
+   "id": "10803",
+   "file": "/game/avatars/head_10803.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d",
+   "sourceStore": "patch"
+  },
+  {
+   "kind": "avatars",
+   "id": "14404",
+   "file": "/game/avatars/head_14404.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-2.unity3d",
+   "sourceStore": "patch"
+  }
+ ],
+ "errors": []
+}

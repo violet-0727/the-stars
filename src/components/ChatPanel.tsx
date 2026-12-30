@@ -1,5 +1,14 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Contact, Announcement } from '../types';
+import { useGameCatalog } from '../gameCatalog';
+import {
+  chatImageHtml,
+  dataTransferHasImageFiles,
+  fileToChatImageDataUrl,
+  getImageFilesFromDataTransfer,
+  installChatImageFallback,
+  isSupportedImageFile,
+} from '../imageUtils';
 
 // Emoji definitions
 const EMOJIS_PATH = '/emojis/';
@@ -95,12 +104,17 @@ const EMOJI_LIST: { name: string; file: string }[] = [
   { name: '害羞d', file: 'emoji_tete_d.png' },
 ];
 
-export default function ChatPanel({ projectData, setProjectData, activeContactId, setChoiceModal, setContextMenu, setActiveContactId, editModalTrigger, setEditModalTrigger, deleteModalTrigger, setDeleteModalTrigger, showTimestamp = true, announcements = [] }: any) {
+export default function ChatPanel({ projectData, setProjectData, activeContactId, setContextMenu, setActiveContactId, editModalTrigger, setEditModalTrigger, deleteModalTrigger, setDeleteModalTrigger, showTimestamp = true, announcements = [] }: any) {
   const [inputText, setInputText] = useState('');
   const [senderVal, setSenderVal] = useState('self');
   const chatMessagesRef = useRef<HTMLDivElement>(null);
   const [emojiPickerOpen, setEmojiPickerOpen] = useState(false);
+  const [emojiTab, setEmojiTab] = useState<'penguin' | 'game'>('penguin');
   const emojiPickerRef = useRef<HTMLDivElement>(null);
+  const gameCatalog = useGameCatalog();
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const [imageBusy, setImageBusy] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
 
   // In-app modals state
   const [editModal, setEditModal] = useState<{ show: boolean; idx: number; content: string }>({ show: false, idx: -1, content: '' });
@@ -109,6 +123,47 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
   // Group settings modal
   const [groupSettingsOpen, setGroupSettingsOpen] = useState(false);
   const groupAvatarInputRef = useRef<HTMLInputElement>(null);
+
+  // Choice branch editor state
+  const [choiceEditorOpen, setChoiceEditorOpen] = useState(false);
+  const [choiceEditIndex, setChoiceEditIndex] = useState<number | null>(null);
+  const [choiceTitle, setChoiceTitle] = useState('');
+  const [choiceOptions, setChoiceOptions] = useState<string[]>(['', '']);
+  const [choiceAutoPick, setChoiceAutoPick] = useState<number | null>(null);
+  const [choiceAutoDelaySec, setChoiceAutoDelaySec] = useState(1.5);
+  const [choiceError, setChoiceError] = useState('');
+
+  function resetChoiceForm() {
+    setChoiceEditIndex(null);
+    setChoiceTitle('');
+    setChoiceOptions(['', '']);
+    setChoiceAutoPick(null);
+    setChoiceAutoDelaySec(1.5);
+    setChoiceError('');
+  }
+
+  function openAddChoiceModal() {
+    resetChoiceForm();
+    setChoiceEditorOpen(true);
+  }
+
+  function openChoiceEditor(idx: number) {
+    if (!activeContactId) return;
+    const target = (projectData.chats[activeContactId] || [])[idx];
+    if (!target || target.type !== 'choice') return;
+    const options = Array.isArray(target.options) && target.options.length > 0 ? [...target.options] : ['', ''];
+    setChoiceEditIndex(idx);
+    setChoiceTitle(target.title || '');
+    setChoiceOptions(options);
+    setChoiceAutoPick(
+      typeof target.autoSelectIndex === 'number' && target.autoSelectIndex >= 0 && target.autoSelectIndex < options.length
+        ? target.autoSelectIndex
+        : null,
+    );
+    setChoiceAutoDelaySec(target.autoSelectDelayMs ? Math.max(0.2, target.autoSelectDelayMs / 1000) : 1.5);
+    setChoiceError('');
+    setChoiceEditorOpen(true);
+  }
 
   // Listen for triggers from parent (context menu -> open modal)
   useEffect(() => {
@@ -133,10 +188,14 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
     }
   }, [projectData, activeContactId]);
 
+  // 聊天图片加载失败时替换成可读的占位文字，避免留下破图图标
+  useEffect(() => installChatImageFallback(chatMessagesRef.current), [projectData, activeContactId]);
+
   // Reset sender when active contact changes
   useEffect(() => {
     setSenderVal('self');
     setGroupSettingsOpen(false);
+    setChoiceEditorOpen(false);
   }, [activeContactId]);
 
   // Listen for openGroupSettings event from context menu
@@ -151,6 +210,18 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
     return () => window.removeEventListener('openGroupSettings', handler);
   }, [activeContactId]);
 
+  // 右键选择“编辑消息”时，如果目标是选项分支，则打开选项编辑器
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (typeof detail?.idx === 'number') {
+        openChoiceEditor(detail.idx);
+      }
+    };
+    window.addEventListener('openChoiceEditor', handler);
+    return () => window.removeEventListener('openChoiceEditor', handler);
+  }, [activeContactId, projectData]);
+
   // Close emoji picker on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -164,8 +235,9 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [emojiPickerOpen]);
 
-  const handleSendEmoji = (emoji: { name: string; file: string }) => {
-    const emojiHtml = `<img src="${EMOJIS_PATH}${emoji.file}" alt="${emoji.name}" style="width:100px; height:100px; vertical-align:middle;" />`;
+  const handleSendEmoji = (emoji: { name: string; url: string; size?: number }) => {
+    const size = emoji.size || 100;
+    const emojiHtml = `<img src="${emoji.url}" alt="${emoji.name}" style="width:${size}px; height:${size}px; object-fit:contain; vertical-align:middle;" />`;
     const now = new Date();
     const time = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
     const msg: any = { type: 'message', content: emojiHtml, time };
@@ -185,6 +257,130 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
     newProjectData.chats[activeContactId].push(msg);
     setProjectData(newProjectData);
     setEmojiPickerOpen(false);
+  };
+
+  const appendImageMessages = async (incoming: File[]) => {
+    if (!activeContactId) return;
+    if (imageBusy) {
+      window.alert('上一批图片还在处理中，请稍候。');
+      return;
+    }
+    const supported = incoming.filter(isSupportedImageFile);
+    const imageFiles = supported.slice(0, 6);
+    if (imageFiles.length === 0) {
+      window.alert('请选择图片文件（PNG / JPG / WebP / GIF 等）。');
+      return;
+    }
+    if (supported.length > 6) {
+      window.alert('一次最多发送 6 张图片，已取前 6 张。');
+    }
+
+    setImageBusy(true);
+    try {
+      const processed: { url: string; alt: string }[] = [];
+      for (const file of imageFiles) {
+        try {
+          processed.push({
+            url: await fileToChatImageDataUrl(file),
+            alt: file.name || '图片',
+          });
+        } catch (error) {
+          console.error('[Heart Link] 图片处理失败', file.name, error);
+        }
+      }
+      if (processed.length === 0) {
+        window.alert('图片处理失败，请确认文件没有损坏、大小不超过 24MB。');
+        return;
+      }
+
+      const now = new Date();
+      const time = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+      const base: any = { type: 'message', time, sender: 'self' };
+      if (senderVal !== 'self') {
+        const sender = projectData.contacts.find((c: any) => c.id === senderVal);
+        if (sender) {
+          base.sender = sender.id;
+          base.senderName = sender.name;
+          base.avatar = sender.avatar;
+        }
+      }
+      const imageMessages = processed.map(item => ({
+        ...base,
+        content: chatImageHtml(item.url, item.alt),
+      }));
+      setProjectData({
+        ...projectData,
+        chats: {
+          ...projectData.chats,
+          [activeContactId]: [...(projectData.chats[activeContactId] || []), ...imageMessages],
+        },
+      });
+    } finally {
+      setImageBusy(false);
+    }
+  };
+
+  const handleImageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (files.length > 0) void appendImageMessages(files);
+  };
+
+  const handleInsertImageUrl = () => {
+    if (!activeContactId) return;
+    const url = window.prompt('输入图片链接（http/https、/game/... 或 data:image/...）：')?.trim();
+    if (!url) return;
+    if (!/^(https?:\/\/|data:image\/|\/(?!\/))/i.test(url)) {
+      window.alert('请输入有效的图片链接，例如 https://... 或 /game/chibis/chibi_12501.png。');
+      return;
+    }
+    const now = new Date();
+    const time = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    const msg: any = { type: 'message', content: chatImageHtml(url, '图片链接'), time, sender: 'self' };
+    if (senderVal !== 'self') {
+      const sender = projectData.contacts.find((c: any) => c.id === senderVal);
+      if (sender) {
+        msg.sender = sender.id;
+        msg.senderName = sender.name;
+        msg.avatar = sender.avatar;
+      }
+    }
+    setProjectData({
+      ...projectData,
+      chats: {
+        ...projectData.chats,
+        [activeContactId]: [...(projectData.chats[activeContactId] || []), msg],
+      },
+    });
+  };
+
+  const handleInputPaste = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const files = getImageFilesFromDataTransfer(e.clipboardData);
+    if (files.length === 0) return;
+    e.preventDefault();
+    void appendImageMessages(files);
+  };
+
+  const handleChatDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    if (!dataTransferHasImageFiles(e.dataTransfer)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    if (!dragActive) setDragActive(true);
+  };
+
+  const handleChatDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setDragActive(false);
+    }
+  };
+
+  const handleChatDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    const files = getImageFilesFromDataTransfer(e.dataTransfer);
+    if (files.length === 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    void appendImageMessages(files);
   };
 
   // Double-click sender toggle (only for non-group contacts)
@@ -212,12 +408,27 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
   const isGroup = contact?.type === 'group';
   const isChannel = contact?.type === 'channel';
 
+  const mobileBackButton = (
+    <button
+      type="button"
+      className="chat-mobile-back"
+      aria-label="返回会话列表"
+      title="返回会话列表"
+      onClick={() => setActiveContactId(null)}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+  );
+
   // Channel: render read-only announcement cards
   if (isChannel) {
     const sortedAnnouncements = [...(announcements as Announcement[])].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
     return (
       <div className="chat-panel" id="chatPanel">
         <div className="chat-header" id="chatHeader">
+          {mobileBackButton}
           <div className="chat-header-left">
             <div className="chat-header-avatar" id="chatHeaderAvatar">
               <img src={contact?.avatar} alt="" />
@@ -472,9 +683,91 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
     setSystemMsgText('');
   };
 
+  const addChoiceOption = () => {
+    setChoiceOptions(prev => [...prev, '']);
+    setChoiceError('');
+  };
+
+  const updateChoiceOption = (index: number, value: string) => {
+    setChoiceOptions(prev => prev.map((option, i) => (i === index ? value : option)));
+    setChoiceError('');
+  };
+
+  const removeChoiceOption = (index: number) => {
+    if (choiceOptions.length <= 2) return;
+    setChoiceOptions(prev => prev.filter((_, i) => i !== index));
+    setChoiceAutoPick(prev => {
+      if (prev === null) return null;
+      if (prev === index) return null;
+      if (prev > index) return prev - 1;
+      return prev;
+    });
+    setChoiceError('');
+  };
+
+  const moveChoiceOption = (index: number, direction: number) => {
+    const target = index + direction;
+    if (target < 0 || target >= choiceOptions.length) return;
+    setChoiceOptions(prev => {
+      const next = [...prev];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+    setChoiceAutoPick(prev => {
+      if (prev === null) return null;
+      if (prev === index) return target;
+      if (prev === target) return index;
+      return prev;
+    });
+    setChoiceError('');
+  };
+
+  const handleSaveChoice = () => {
+    if (!activeContactId) return;
+    const options = choiceOptions.map(option => option.trim());
+    if (options.some(option => !option)) {
+      setChoiceError('请填写每个选项，或删除空选项。');
+      return;
+    }
+    if (options.length < 2) {
+      setChoiceError('至少需要两个选项。');
+      return;
+    }
+    if (choiceAutoPick !== null && (choiceAutoPick < 0 || choiceAutoPick >= options.length)) {
+      setChoiceError('自动选择的选项已失效，请重新选择。');
+      return;
+    }
+
+    const message: any = { type: 'choice', title: choiceTitle.trim() || '请选择', options };
+    if (choiceAutoPick !== null) {
+      const delaySec = Number.isFinite(choiceAutoDelaySec)
+        ? Math.min(10, Math.max(0.2, choiceAutoDelaySec))
+        : 1.5;
+      message.autoSelectIndex = choiceAutoPick;
+      message.autoSelectDelayMs = Math.round(delaySec * 1000);
+    }
+    const current = projectData.chats[activeContactId] || [];
+    const nextMessages = choiceEditIndex !== null
+      ? current.map((item: any, index: number) => (index === choiceEditIndex ? message : item))
+      : [...current, message];
+    setProjectData({
+      ...projectData,
+      chats: { ...projectData.chats, [activeContactId]: nextMessages },
+    });
+    setChoiceEditorOpen(false);
+    resetChoiceForm();
+  };
+
   return (
-    <div className="chat-panel" id="chatPanel">
+    <div
+      className="chat-panel"
+      id="chatPanel"
+      onDragOver={handleChatDragOver}
+      onDragLeave={handleChatDragLeave}
+      onDrop={handleChatDrop}
+    >
       <div className="chat-header" id="chatHeader">
+        {mobileBackButton}
         <div className="chat-header-left">
           <div className="chat-header-avatar" id="chatHeaderAvatar">
             <img src={contact?.avatar} alt="" />
@@ -488,7 +781,7 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
           </div>
         </div>
         <div className="chat-header-actions">
-          <button className="chat-action-btn" title="添加选项分支" onClick={() => setChoiceModal(true)}>
+          <button className="chat-action-btn" title="添加选项分支" onClick={openAddChoiceModal}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
           <button className="chat-action-btn" title="清空对话" onClick={() => {
@@ -520,12 +813,39 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
             );
           }
           if (msg.type === 'choice') {
+            const autoIndex = typeof msg.autoSelectIndex === 'number'
+              && msg.autoSelectIndex >= 0
+              && msg.autoSelectIndex < (msg.options?.length || 0)
+              ? msg.autoSelectIndex
+              : -1;
             return (
               <div key={idx} className="choice-message" onContextMenu={(e) => showBubbleContextMenu(e, idx)}>
-                <div className="choice-container">
+                <div className="choice-container editor-choice">
+                  <button
+                    type="button"
+                    className="choice-edit-btn"
+                    title="编辑选项设置"
+                    onClick={(e) => { e.stopPropagation(); openChoiceEditor(idx); }}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+                    </svg>
+                  </button>
                   <div className="choice-title">{msg.title || '请选择'}</div>
+                  {autoIndex >= 0 && (
+                    <div className="choice-auto-badge">自动播放选择：{msg.options?.[autoIndex]}</div>
+                  )}
                   <div className="choice-options">
-                    {msg.options.map((opt: string, i: number) => <button key={i} className="choice-option">{opt}</button>)}
+                    {(msg.options || []).map((opt: string, i: number) => (
+                      <button
+                        key={i}
+                        type="button"
+                        className={`choice-option ${autoIndex === i ? 'auto-target' : ''}`}
+                        disabled
+                      >
+                        {opt}
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -552,29 +872,29 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
 
       <div className="chat-input-area" id="chatInputArea">
         <div className="chat-input-toolbar">
-          <button className="input-tool-btn" title="插入图片" onClick={() => {
-            const url = prompt('输入图片路径或URL:');
-            if (url) {
-              const msg: any = {
-                type: 'message',
-                content: `<img src="${url}" style="max-width:200px; border-radius:8px;" alt="image">`,
-                sender: senderVal,
-                time: new Date().toTimeString().slice(0, 5)
-              };
-              if (senderVal !== 'self') {
-                const c = projectData.contacts.find((c: any) => c.id === senderVal);
-                if (c) {
-                  msg.senderName = c.name;
-                  msg.avatar = c.avatar;
-                }
-              }
-              const newProjectData = { ...projectData };
-              newProjectData.chats[activeContactId].push(msg);
-              setProjectData(newProjectData);
-            }
-          }}>
+          <button
+            className="input-tool-btn"
+            title="发送图片（支持选择文件、粘贴、拖拽，一次最多 6 张）"
+            disabled={imageBusy}
+            onClick={() => imageInputRef.current?.click()}
+          >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           </button>
+          <button className="input-tool-btn" title="通过图片链接插入" onClick={handleInsertImageUrl}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/>
+              <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/>
+            </svg>
+          </button>
+          <input
+            ref={imageInputRef}
+            type="file"
+            accept="image/*"
+            multiple
+            style={{ display: 'none' }}
+            onChange={handleImageInputChange}
+          />
+          {imageBusy && <span className="image-send-status">正在处理图片…</span>}
           <button className="input-tool-btn" title="插入旁白/系统消息" onClick={() => {
             setSystemMsgText('');
             setSystemMsgModal(true);
@@ -594,18 +914,55 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
             </button>
             {emojiPickerOpen && (
               <div className="emoji-picker">
-                <div className="emoji-picker-header">选择表情</div>
-                <div className="emoji-picker-grid">
-                  {EMOJI_LIST.map((emoji) => (
-                    <div
-                      key={emoji.file}
-                      className="emoji-picker-item"
-                      title={emoji.name}
-                      onClick={() => handleSendEmoji(emoji)}
-                    >
-                      <img src={`${EMOJIS_PATH}${emoji.file}`} alt={emoji.name} />
-                    </div>
-                  ))}
+                <div className="emoji-picker-tabs">
+                  <button
+                    type="button"
+                    className={emojiTab === 'penguin' ? 'active' : ''}
+                    onClick={() => setEmojiTab('penguin')}
+                  >
+                    企鹅表情
+                  </button>
+                  <button
+                    type="button"
+                    className={emojiTab === 'game' ? 'active' : ''}
+                    onClick={() => setEmojiTab('game')}
+                  >
+                    游戏表情
+                  </button>
+                </div>
+                <div className="emoji-picker-header">
+                  {emojiTab === 'game' ? '游戏对话表情 · 来自游戏资源' : '选择企鹅表情'}
+                </div>
+                <div className={`emoji-picker-grid ${emojiTab === 'game' ? 'game-emojis' : ''}`}>
+                  {emojiTab === 'game' ? (
+                    gameCatalog?.emojis.length ? (
+                      gameCatalog.emojis.map((emoji) => (
+                        <div
+                          key={emoji.id}
+                          className="emoji-picker-item"
+                          title={emoji.name}
+                          onClick={() => handleSendEmoji({ name: emoji.name, url: emoji.file, size: 88 })}
+                        >
+                          <img src={emoji.file} alt={emoji.name} />
+                        </div>
+                      ))
+                    ) : (
+                      <div className="emoji-picker-empty">
+                        {gameCatalog ? '没有可用的游戏表情' : '正在加载游戏表情…'}
+                      </div>
+                    )
+                  ) : (
+                    EMOJI_LIST.map((emoji) => (
+                      <div
+                        key={emoji.file}
+                        className="emoji-picker-item"
+                        title={emoji.name}
+                        onClick={() => handleSendEmoji({ name: emoji.name, url: `${EMOJIS_PATH}${emoji.file}`, size: 100 })}
+                      >
+                        <img src={`${EMOJIS_PATH}${emoji.file}`} alt={emoji.name} />
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
             )}
@@ -629,6 +986,7 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={handleInputKeydown}
+              onPaste={handleInputPaste}
             ></textarea>
           </div>
           <button className="send-btn" id="sendBtn" onClick={handleSendMessage}>
@@ -636,6 +994,18 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
           </button>
         </div>
       </div>
+
+      {dragActive && (
+        <div className="chat-drop-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <strong>松开鼠标发送图片</strong>
+          <span>支持 JPG / PNG / WebP / GIF，一次最多 6 张</span>
+        </div>
+      )}
 
       {/* ===== In-app Edit Modal ===== */}
       <div className={`modal-overlay ${editModal.show ? 'show' : ''}`} onClick={(e) => e.target === e.currentTarget && setEditModal({ show: false, idx: -1, content: '' })}>
@@ -697,6 +1067,117 @@ export default function ChatPanel({ projectData, setProjectData, activeContactId
           <div className="modal-actions">
             <button className="modal-btn cancel" onClick={() => setSystemMsgModal(false)}>取消</button>
             <button className="modal-btn confirm" onClick={handleConfirmSystemMsg}>插入</button>
+          </div>
+        </div>
+      </div>
+
+      {/* ===== Choice Branch Editor Modal ===== */}
+      <div className={`modal-overlay ${choiceEditorOpen ? 'show' : ''}`} onClick={(e) => e.target === e.currentTarget && setChoiceEditorOpen(false)}>
+        <div className="modal choice-editor-modal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-teal)" strokeWidth="2" width="22" height="22"><polyline points="9 18 15 12 9 6"/></svg>
+            {choiceEditIndex !== null ? '编辑选项分支' : '添加选项分支'}
+          </h3>
+
+          <div className="modal-field">
+            <label>提示文本（可选）</label>
+            <input
+              type="text"
+              placeholder="例如：你想怎么回答？"
+              value={choiceTitle}
+              onChange={e => { setChoiceTitle(e.target.value); setChoiceError(''); }}
+            />
+          </div>
+
+          <div className="modal-field">
+            <label>选项列表 <span className="field-hint">（至少 2 个，可调整顺序）</span></label>
+            <div className="choice-option-editor">
+              {choiceOptions.map((opt, i) => (
+                <div className="choice-option-editor-row" key={i}>
+                  <span className="choice-option-number">{i + 1}</span>
+                  <input
+                    type="text"
+                    placeholder="输入选项文本..."
+                    value={opt}
+                    onChange={e => updateChoiceOption(i, e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="choice-row-btn"
+                    title="上移"
+                    disabled={i === 0}
+                    onClick={() => moveChoiceOption(i, -1)}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    className="choice-row-btn"
+                    title="下移"
+                    disabled={i === choiceOptions.length - 1}
+                    onClick={() => moveChoiceOption(i, 1)}
+                  >
+                    ↓
+                  </button>
+                  <button
+                    type="button"
+                    className="choice-row-btn danger"
+                    title="删除选项"
+                    disabled={choiceOptions.length <= 2}
+                    onClick={() => removeChoiceOption(i)}
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+            <button type="button" className="choice-add-option-btn" onClick={addChoiceOption}>+ 添加选项</button>
+          </div>
+
+          <div className="choice-auto-settings">
+            <div className="choice-auto-settings-title">自动播放设置</div>
+            <div className="modal-field">
+              <label>自动播放到此处时</label>
+              <select
+                value={choiceAutoPick === null ? 'manual' : String(choiceAutoPick)}
+                onChange={e => {
+                  const value = e.target.value;
+                  setChoiceAutoPick(value === 'manual' ? null : Number(value));
+                  setChoiceError('');
+                }}
+              >
+                <option value="manual">暂停，等待点击选择</option>
+                {choiceOptions.map((opt, i) => (
+                  <option key={i} value={i}>自动选择「{opt.trim() || `选项 ${i + 1}`}」</option>
+                ))}
+              </select>
+            </div>
+            {choiceAutoPick !== null && (
+              <div className="modal-field choice-delay-field">
+                <label>自动选择前的等待时间（秒）</label>
+                <input
+                  type="number"
+                  min={0.2}
+                  max={10}
+                  step={0.1}
+                  value={choiceAutoDelaySec}
+                  onChange={e => {
+                    const value = parseFloat(e.target.value);
+                    setChoiceAutoDelaySec(Number.isFinite(value) ? value : 1.5);
+                    setChoiceError('');
+                  }}
+                />
+              </div>
+            )}
+          </div>
+
+          {choiceError && <div className="modal-error">{choiceError}</div>}
+
+          <div className="modal-actions">
+            <button className="modal-btn cancel" onClick={() => { setChoiceEditorOpen(false); resetChoiceForm(); }}>取消</button>
+            <button className="modal-btn confirm" onClick={handleSaveChoice}>
+              {choiceEditIndex !== null ? '保存选项' : '插入'}
+            </button>
           </div>
         </div>
       </div>

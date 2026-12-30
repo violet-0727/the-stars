@@ -1,0 +1,2231 @@
+{
+ "source": "StellaSora CN (StreamingAssets + Patch_Store/Persistent_Store 2026-12-23; icon-*.unity3d / ui_avg.unity3d / imageavg-*.unity3d)",
+ "avatars": [
+  {
+   "id": "10301",
+   "name": "琥珀",
+   "named": true,
+   "file": "/game/avatars/head_10301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_10301.png"
+  },
+  {
+   "id": "10302",
+   "name": "琥珀",
+   "named": true,
+   "file": "/game/avatars/head_10302.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "10303",
+   "name": "琥珀",
+   "named": true,
+   "file": "/game/avatars/head_10303.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "10304",
+   "name": "琥珀",
+   "named": true,
+   "file": "/game/avatars/head_10304.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "10701",
+   "name": "缇莉娅",
+   "named": true,
+   "file": "/game/avatars/head_10701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_10701.png"
+  },
+  {
+   "id": "10702",
+   "name": "缇莉娅",
+   "named": true,
+   "file": "/game/avatars/head_10702.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "10703",
+   "name": "缇莉娅",
+   "named": true,
+   "file": "/game/avatars/head_10703.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "10704",
+   "name": "缇莉娅",
+   "named": true,
+   "file": "/game/avatars/head_10704.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "10801",
+   "name": "卡西米拉",
+   "named": true,
+   "file": "/game/avatars/head_10801.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "10802",
+   "name": "卡西米拉",
+   "named": true,
+   "file": "/game/avatars/head_10802.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "10803",
+   "name": "卡西米拉",
+   "named": true,
+   "file": "/game/avatars/head_10803.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11001",
+   "name": "翡冷翠",
+   "named": true,
+   "file": "/game/avatars/head_11001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_11001.png"
+  },
+  {
+   "id": "11002",
+   "name": "翡冷翠",
+   "named": true,
+   "file": "/game/avatars/head_11002.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11003",
+   "name": "翡冷翠",
+   "named": true,
+   "file": "/game/avatars/head_11003.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11101",
+   "name": "鸢尾",
+   "named": true,
+   "file": "/game/avatars/head_11101.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_11101.png"
+  },
+  {
+   "id": "11102",
+   "name": "鸢尾",
+   "named": true,
+   "file": "/game/avatars/head_11102.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11103",
+   "name": "鸢尾",
+   "named": true,
+   "file": "/game/avatars/head_11103.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11104",
+   "name": "鸢尾",
+   "named": true,
+   "file": "/game/avatars/head_11104.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11201",
+   "name": "尘沙",
+   "named": true,
+   "file": "/game/avatars/head_11201.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_11201.png"
+  },
+  {
+   "id": "11202",
+   "name": "尘沙",
+   "named": true,
+   "file": "/game/avatars/head_11202.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11203",
+   "name": "尘沙",
+   "named": true,
+   "file": "/game/avatars/head_11203.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11205",
+   "name": "尘沙",
+   "named": true,
+   "file": "/game/avatars/head_11205.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11301",
+   "name": "师渺",
+   "named": true,
+   "file": "/game/avatars/head_11301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11302",
+   "name": "师渺",
+   "named": true,
+   "file": "/game/avatars/head_11302.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11303",
+   "name": "师渺",
+   "named": true,
+   "file": "/game/avatars/head_11303.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11401",
+   "name": "猫眼",
+   "named": true,
+   "file": "/game/avatars/head_11401.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_11401.png"
+  },
+  {
+   "id": "11402",
+   "name": "猫眼",
+   "named": true,
+   "file": "/game/avatars/head_11402.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11501",
+   "name": "火垂",
+   "named": true,
+   "file": "/game/avatars/head_11501.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_11501.png"
+  },
+  {
+   "id": "11502",
+   "name": "火垂",
+   "named": true,
+   "file": "/game/avatars/head_11502.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11601",
+   "name": "岭川",
+   "named": true,
+   "file": "/game/avatars/head_11601.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11602",
+   "name": "岭川",
+   "named": true,
+   "file": "/game/avatars/head_11602.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11603",
+   "name": "岭川",
+   "named": true,
+   "file": "/game/avatars/head_11603.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11701",
+   "name": "璟麟",
+   "named": true,
+   "file": "/game/avatars/head_11701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_11701.png"
+  },
+  {
+   "id": "11702",
+   "name": "璟麟",
+   "named": true,
+   "file": "/game/avatars/head_11702.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11703",
+   "name": "璟麟",
+   "named": true,
+   "file": "/game/avatars/head_11703.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11801",
+   "name": "科洛妮丝",
+   "named": true,
+   "file": "/game/avatars/head_11801.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_11801.png"
+  },
+  {
+   "id": "11802",
+   "name": "科洛妮丝",
+   "named": true,
+   "file": "/game/avatars/head_11802.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11901",
+   "name": "花原",
+   "named": true,
+   "file": "/game/avatars/head_11901.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_11901.png"
+  },
+  {
+   "id": "11902",
+   "name": "花原",
+   "named": true,
+   "file": "/game/avatars/head_11902.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "11903",
+   "name": "花原",
+   "named": true,
+   "file": "/game/avatars/head_11903.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12001",
+   "name": "卡娜丝",
+   "named": true,
+   "file": "/game/avatars/head_12001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_12001.png"
+  },
+  {
+   "id": "12002",
+   "name": "卡娜丝",
+   "named": true,
+   "file": "/game/avatars/head_12002.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12003",
+   "name": "卡娜丝",
+   "named": true,
+   "file": "/game/avatars/head_12003.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12101",
+   "name": "枫",
+   "named": true,
+   "file": "/game/avatars/head_12101.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12102",
+   "name": "枫",
+   "named": true,
+   "file": "/game/avatars/head_12102.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12301",
+   "name": "杏子",
+   "named": true,
+   "file": "/game/avatars/head_12301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_12301.png"
+  },
+  {
+   "id": "12302",
+   "name": "杏子",
+   "named": true,
+   "file": "/game/avatars/head_12302.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12303",
+   "name": "杏子",
+   "named": true,
+   "file": "/game/avatars/head_12303.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12501",
+   "name": "苍兰",
+   "named": true,
+   "file": "/game/avatars/head_12501.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_12501.png"
+  },
+  {
+   "id": "12502",
+   "name": "苍兰",
+   "named": true,
+   "file": "/game/avatars/head_12502.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12503",
+   "name": "苍兰",
+   "named": true,
+   "file": "/game/avatars/head_12503.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12601",
+   "name": "紫槿",
+   "named": true,
+   "file": "/game/avatars/head_12601.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_12601.png"
+  },
+  {
+   "id": "12602",
+   "name": "紫槿",
+   "named": true,
+   "file": "/game/avatars/head_12602.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12603",
+   "name": "紫槿",
+   "named": true,
+   "file": "/game/avatars/head_12603.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12701",
+   "name": "特丽莎",
+   "named": true,
+   "file": "/game/avatars/head_12701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_12701.png"
+  },
+  {
+   "id": "12702",
+   "name": "特丽莎",
+   "named": true,
+   "file": "/game/avatars/head_12702.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "12703",
+   "name": "特丽莎",
+   "named": true,
+   "file": "/game/avatars/head_12703.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13001",
+   "name": "多娜",
+   "named": true,
+   "file": "/game/avatars/head_13001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_13001.png"
+  },
+  {
+   "id": "13002",
+   "name": "多娜",
+   "named": true,
+   "file": "/game/avatars/head_13002.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13101",
+   "name": "旅人 13101",
+   "named": false,
+   "file": "/game/avatars/head_13101.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13201",
+   "name": "密涅瓦",
+   "named": true,
+   "file": "/game/avatars/head_13201.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_13201.png"
+  },
+  {
+   "id": "13202",
+   "name": "密涅瓦",
+   "named": true,
+   "file": "/game/avatars/head_13202.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13203",
+   "name": "密涅瓦",
+   "named": true,
+   "file": "/game/avatars/head_13203.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13204",
+   "name": "密涅瓦",
+   "named": true,
+   "file": "/game/avatars/head_13204.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13301",
+   "name": "夏花",
+   "named": true,
+   "file": "/game/avatars/head_13301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_13301.png"
+  },
+  {
+   "id": "13302",
+   "name": "夏花",
+   "named": true,
+   "file": "/game/avatars/head_13302.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13303",
+   "name": "夏花",
+   "named": true,
+   "file": "/game/avatars/head_13303.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13304",
+   "name": "夏花",
+   "named": true,
+   "file": "/game/avatars/head_13304.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13401",
+   "name": "冬香",
+   "named": true,
+   "file": "/game/avatars/head_13401.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_13401.png"
+  },
+  {
+   "id": "13402",
+   "name": "冬香",
+   "named": true,
+   "file": "/game/avatars/head_13402.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13403",
+   "name": "冬香",
+   "named": true,
+   "file": "/game/avatars/head_13403.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13404",
+   "name": "冬香",
+   "named": true,
+   "file": "/game/avatars/head_13404.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13501",
+   "name": "雾语",
+   "named": true,
+   "file": "/game/avatars/head_13501.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_13501.png"
+  },
+  {
+   "id": "13502",
+   "name": "雾语",
+   "named": true,
+   "file": "/game/avatars/head_13502.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13503",
+   "name": "雾语",
+   "named": true,
+   "file": "/game/avatars/head_13503.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13504",
+   "name": "雾语",
+   "named": true,
+   "file": "/game/avatars/head_13504.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13611",
+   "name": "旅人 13611",
+   "named": false,
+   "file": "/game/avatars/head_13611.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13701",
+   "name": "埃莉诺",
+   "named": true,
+   "file": "/game/avatars/head_13701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_13701.png"
+  },
+  {
+   "id": "13702",
+   "name": "埃莉诺",
+   "named": true,
+   "file": "/game/avatars/head_13702.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13801",
+   "name": "旅人 13801",
+   "named": false,
+   "file": "/game/avatars/head_13801.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13901",
+   "name": "艾蕾",
+   "named": true,
+   "file": "/game/avatars/head_13901.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_13901.png"
+  },
+  {
+   "id": "13902",
+   "name": "艾蕾",
+   "named": true,
+   "file": "/game/avatars/head_13902.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14001",
+   "name": "斯帕克拉",
+   "named": true,
+   "file": "/game/avatars/head_14001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_14001.png"
+  },
+  {
+   "id": "14002",
+   "name": "斯帕克拉",
+   "named": true,
+   "file": "/game/avatars/head_14002.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14101",
+   "name": "赤霞",
+   "named": true,
+   "file": "/game/avatars/head_14101.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_14101.png"
+  },
+  {
+   "id": "14102",
+   "name": "赤霞",
+   "named": true,
+   "file": "/game/avatars/head_14102.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14103",
+   "name": "赤霞",
+   "named": true,
+   "file": "/game/avatars/head_14103.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14201",
+   "name": "珂赛特",
+   "named": true,
+   "file": "/game/avatars/head_14201.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_14201.png"
+  },
+  {
+   "id": "14202",
+   "name": "珂赛特",
+   "named": true,
+   "file": "/game/avatars/head_14202.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14203",
+   "name": "珂赛特",
+   "named": true,
+   "file": "/game/avatars/head_14203.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14301",
+   "name": "风影",
+   "named": true,
+   "file": "/game/avatars/head_14301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_14301.png"
+  },
+  {
+   "id": "14302",
+   "name": "风影",
+   "named": true,
+   "file": "/game/avatars/head_14302.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14303",
+   "name": "风影",
+   "named": true,
+   "file": "/game/avatars/head_14303.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14401",
+   "name": "千都世",
+   "named": true,
+   "file": "/game/avatars/head_14401.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14402",
+   "name": "千都世",
+   "named": true,
+   "file": "/game/avatars/head_14402.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14403",
+   "name": "千都世",
+   "named": true,
+   "file": "/game/avatars/head_14403.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14404",
+   "name": "千都世",
+   "named": true,
+   "file": "/game/avatars/head_14404.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14501",
+   "name": "乙叶",
+   "named": true,
+   "file": "/game/avatars/head_14501.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_14501.png"
+  },
+  {
+   "id": "14502",
+   "name": "乙叶",
+   "named": true,
+   "file": "/game/avatars/head_14502.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14701",
+   "name": "焦糖",
+   "named": true,
+   "file": "/game/avatars/head_14701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14702",
+   "name": "焦糖",
+   "named": true,
+   "file": "/game/avatars/head_14702.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14703",
+   "name": "焦糖",
+   "named": true,
+   "file": "/game/avatars/head_14703.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14901",
+   "name": "格芮",
+   "named": true,
+   "file": "/game/avatars/head_14901.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14902",
+   "name": "格芮",
+   "named": true,
+   "file": "/game/avatars/head_14902.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "14903",
+   "name": "格芮",
+   "named": true,
+   "file": "/game/avatars/head_14903.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15001",
+   "name": "菈露",
+   "named": true,
+   "file": "/game/avatars/head_15001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_15001.png"
+  },
+  {
+   "id": "15002",
+   "name": "菈露",
+   "named": true,
+   "file": "/game/avatars/head_15002.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15501",
+   "name": "希娅",
+   "named": true,
+   "file": "/game/avatars/head_15501.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_15501.png"
+  },
+  {
+   "id": "15502",
+   "name": "希娅",
+   "named": true,
+   "file": "/game/avatars/head_15502.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15503",
+   "name": "希娅",
+   "named": true,
+   "file": "/game/avatars/head_15503.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15601",
+   "name": "小禾",
+   "named": true,
+   "file": "/game/avatars/head_15601.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_15601.png"
+  },
+  {
+   "id": "15602",
+   "name": "小禾",
+   "named": true,
+   "file": "/game/avatars/head_15602.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15603",
+   "name": "小禾",
+   "named": true,
+   "file": "/game/avatars/head_15603.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15701",
+   "name": "花铃",
+   "named": true,
+   "file": "/game/avatars/head_15701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_15701.png"
+  },
+  {
+   "id": "15702",
+   "name": "花铃",
+   "named": true,
+   "file": "/game/avatars/head_15702.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15801",
+   "name": "菈露（圣夜）",
+   "named": true,
+   "file": "/game/avatars/head_15801.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15802",
+   "name": "菈露（圣夜）",
+   "named": true,
+   "file": "/game/avatars/head_15802.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15901",
+   "name": "科洛妮丝（新春）",
+   "named": true,
+   "file": "/game/avatars/head_15901.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "15902",
+   "name": "科洛妮丝（新春）",
+   "named": true,
+   "file": "/game/avatars/head_15902.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "16001",
+   "name": "薇洛（盛夏）",
+   "named": true,
+   "file": "/game/avatars/head_16001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_16001.png"
+  },
+  {
+   "id": "16002",
+   "name": "薇洛（盛夏）",
+   "named": true,
+   "file": "/game/avatars/head_16002.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "16101",
+   "name": "优叶",
+   "named": true,
+   "file": "/game/avatars/head_16101.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "16102",
+   "name": "优叶",
+   "named": true,
+   "file": "/game/avatars/head_16102.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "16201",
+   "name": "尘沙（源初）",
+   "named": true,
+   "file": "/game/avatars/head_16201.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "16202",
+   "name": "尘沙（源初）",
+   "named": true,
+   "file": "/game/avatars/head_16202.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "16601",
+   "name": "小禾（圣夜）",
+   "named": true,
+   "file": "/game/avatars/head_16601.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": "/game/chibis/chibi_16601.png"
+  },
+  {
+   "id": "16602",
+   "name": "小禾（圣夜）",
+   "named": true,
+   "file": "/game/avatars/head_16602.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "17701",
+   "name": "旅人 17701",
+   "named": false,
+   "file": "/game/avatars/head_17701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "9100",
+   "name": "旅人 A",
+   "named": true,
+   "file": "/game/avatars/head_9100.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "9101",
+   "name": "旅人 B",
+   "named": true,
+   "file": "/game/avatars/head_9101.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "9102",
+   "name": "旅人 C",
+   "named": true,
+   "file": "/game/avatars/head_9102.png",
+   "variant": "L",
+   "width": 140,
+   "height": 152,
+   "chibi": null
+  },
+  {
+   "id": "99901",
+   "name": "魔侍巨像",
+   "named": true,
+   "file": "/game/avatars/head_99901.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "10301_e",
+   "name": "琥珀",
+   "named": true,
+   "file": "/game/avatars/head_10301_e.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "13401_b",
+   "name": "冬香",
+   "named": true,
+   "file": "/game/avatars/head_13401_b.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "anonymity",
+   "name": "匿名旅人",
+   "named": true,
+   "file": "/game/avatars/head_anonymity.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "group",
+   "name": "群聊",
+   "named": true,
+   "file": "/game/avatars/head_group.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc10201",
+   "name": "NPC 10201",
+   "named": true,
+   "file": "/game/avatars/head_npc10201.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc13201",
+   "name": "NPC 13201",
+   "named": true,
+   "file": "/game/avatars/head_npc13201.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc13301",
+   "name": "NPC 13301",
+   "named": true,
+   "file": "/game/avatars/head_npc13301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc13601",
+   "name": "NPC 13601",
+   "named": true,
+   "file": "/game/avatars/head_npc13601.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc13701",
+   "name": "NPC 13701",
+   "named": true,
+   "file": "/game/avatars/head_npc13701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc16101",
+   "name": "NPC 16101",
+   "named": true,
+   "file": "/game/avatars/head_npc16101.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc16102",
+   "name": "NPC 16102",
+   "named": true,
+   "file": "/game/avatars/head_npc16102.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc22301",
+   "name": "NPC 22301",
+   "named": true,
+   "file": "/game/avatars/head_npc22301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc23001",
+   "name": "NPC 23001",
+   "named": true,
+   "file": "/game/avatars/head_npc23001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc96501",
+   "name": "NPC 96501",
+   "named": true,
+   "file": "/game/avatars/head_npc96501.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  },
+  {
+   "id": "npc96601",
+   "name": "NPC 96601",
+   "named": true,
+   "file": "/game/avatars/head_npc96601.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "chibi": null
+  }
+ ],
+ "chibis": [
+  {
+   "id": "10301",
+   "name": "琥珀",
+   "file": "/game/chibis/chibi_10301.png"
+  },
+  {
+   "id": "10701",
+   "name": "缇莉娅",
+   "file": "/game/chibis/chibi_10701.png"
+  },
+  {
+   "id": "11001",
+   "name": "翡冷翠",
+   "file": "/game/chibis/chibi_11001.png"
+  },
+  {
+   "id": "11101",
+   "name": "鸢尾",
+   "file": "/game/chibis/chibi_11101.png"
+  },
+  {
+   "id": "11201",
+   "name": "尘沙",
+   "file": "/game/chibis/chibi_11201.png"
+  },
+  {
+   "id": "11401",
+   "name": "猫眼",
+   "file": "/game/chibis/chibi_11401.png"
+  },
+  {
+   "id": "11501",
+   "name": "火垂",
+   "file": "/game/chibis/chibi_11501.png"
+  },
+  {
+   "id": "11701",
+   "name": "璟麟",
+   "file": "/game/chibis/chibi_11701.png"
+  },
+  {
+   "id": "11801",
+   "name": "科洛妮丝",
+   "file": "/game/chibis/chibi_11801.png"
+  },
+  {
+   "id": "11901",
+   "name": "花原",
+   "file": "/game/chibis/chibi_11901.png"
+  },
+  {
+   "id": "12001",
+   "name": "卡娜丝",
+   "file": "/game/chibis/chibi_12001.png"
+  },
+  {
+   "id": "12301",
+   "name": "杏子",
+   "file": "/game/chibis/chibi_12301.png"
+  },
+  {
+   "id": "12501",
+   "name": "苍兰",
+   "file": "/game/chibis/chibi_12501.png"
+  },
+  {
+   "id": "12601",
+   "name": "紫槿",
+   "file": "/game/chibis/chibi_12601.png"
+  },
+  {
+   "id": "12701",
+   "name": "特丽莎",
+   "file": "/game/chibis/chibi_12701.png"
+  },
+  {
+   "id": "13001",
+   "name": "多娜",
+   "file": "/game/chibis/chibi_13001.png"
+  },
+  {
+   "id": "13201",
+   "name": "密涅瓦",
+   "file": "/game/chibis/chibi_13201.png"
+  },
+  {
+   "id": "13301",
+   "name": "夏花",
+   "file": "/game/chibis/chibi_13301.png"
+  },
+  {
+   "id": "13401",
+   "name": "冬香",
+   "file": "/game/chibis/chibi_13401.png"
+  },
+  {
+   "id": "13501",
+   "name": "雾语",
+   "file": "/game/chibis/chibi_13501.png"
+  },
+  {
+   "id": "13701",
+   "name": "埃莉诺",
+   "file": "/game/chibis/chibi_13701.png"
+  },
+  {
+   "id": "13901",
+   "name": "艾蕾",
+   "file": "/game/chibis/chibi_13901.png"
+  },
+  {
+   "id": "14001",
+   "name": "斯帕克拉",
+   "file": "/game/chibis/chibi_14001.png"
+  },
+  {
+   "id": "14101",
+   "name": "赤霞",
+   "file": "/game/chibis/chibi_14101.png"
+  },
+  {
+   "id": "14201",
+   "name": "珂赛特",
+   "file": "/game/chibis/chibi_14201.png"
+  },
+  {
+   "id": "14301",
+   "name": "风影",
+   "file": "/game/chibis/chibi_14301.png"
+  },
+  {
+   "id": "14501",
+   "name": "乙叶",
+   "file": "/game/chibis/chibi_14501.png"
+  },
+  {
+   "id": "15001",
+   "name": "菈露",
+   "file": "/game/chibis/chibi_15001.png"
+  },
+  {
+   "id": "15501",
+   "name": "希娅",
+   "file": "/game/chibis/chibi_15501.png"
+  },
+  {
+   "id": "15601",
+   "name": "小禾",
+   "file": "/game/chibis/chibi_15601.png"
+  },
+  {
+   "id": "15701",
+   "name": "花铃",
+   "file": "/game/chibis/chibi_15701.png"
+  },
+  {
+   "id": "16001",
+   "name": "薇洛（盛夏）",
+   "file": "/game/chibis/chibi_16001.png"
+  },
+  {
+   "id": "16601",
+   "name": "小禾（圣夜）",
+   "file": "/game/chibis/chibi_16601.png"
+  }
+ ],
+ "emojis": [
+  {
+   "id": "angry_4",
+   "name": "暴躁",
+   "file": "/game/emojis/avg_emoji_angry_4.png",
+   "width": 128,
+   "height": 128
+  },
+  {
+   "id": "attention_4",
+   "name": "注意",
+   "file": "/game/emojis/avg_emoji_attention_4.png",
+   "width": 128,
+   "height": 128
+  },
+  {
+   "id": "awkward_1",
+   "name": "尴尬",
+   "file": "/game/emojis/avg_emoji_awkward_1.png",
+   "width": 64,
+   "height": 160
+  },
+  {
+   "id": "exclamation",
+   "name": "感叹",
+   "file": "/game/emojis/avg_emoji_exclamation.png",
+   "width": 160,
+   "height": 160
+  },
+  {
+   "id": "flower1",
+   "name": "花",
+   "file": "/game/emojis/avg_emoji_flower1.png",
+   "width": 84,
+   "height": 80
+  },
+  {
+   "id": "flower2",
+   "name": "花束",
+   "file": "/game/emojis/avg_emoji_flower2.png",
+   "width": 132,
+   "height": 128
+  },
+  {
+   "id": "flurry_1",
+   "name": "慌张",
+   "file": "/game/emojis/avg_emoji_flurry_1.png",
+   "width": 64,
+   "height": 64
+  },
+  {
+   "id": "flurry_2",
+   "name": "惊慌",
+   "file": "/game/emojis/avg_emoji_flurry_2.png",
+   "width": 64,
+   "height": 64
+  },
+  {
+   "id": "flurry_3",
+   "name": "手忙脚乱",
+   "file": "/game/emojis/avg_emoji_flurry_3.png",
+   "width": 64,
+   "height": 64
+  },
+  {
+   "id": "happy_3",
+   "name": "大笑",
+   "file": "/game/emojis/avg_emoji_happy_3.png",
+   "width": 128,
+   "height": 128
+  },
+  {
+   "id": "idea_1",
+   "name": "灵感",
+   "file": "/game/emojis/avg_emoji_idea_1.png",
+   "width": 128,
+   "height": 128
+  },
+  {
+   "id": "love_1",
+   "name": "爱心",
+   "file": "/game/emojis/avg_emoji_love_1.png",
+   "width": 128,
+   "height": 128
+  },
+  {
+   "id": "music",
+   "name": "音乐",
+   "file": "/game/emojis/avg_emoji_music.png",
+   "width": 128,
+   "height": 128
+  },
+  {
+   "id": "question",
+   "name": "疑问",
+   "file": "/game/emojis/avg_emoji_question.png",
+   "width": 160,
+   "height": 160
+  },
+  {
+   "id": "resentful",
+   "name": "幽怨",
+   "file": "/game/emojis/avg_emoji_resentful.png",
+   "width": 196,
+   "height": 224
+  },
+  {
+   "id": "shock",
+   "name": "震惊",
+   "file": "/game/emojis/avg_emoji_shock.png",
+   "width": 160,
+   "height": 160
+  },
+  {
+   "id": "shy_1",
+   "name": "害羞",
+   "file": "/game/emojis/avg_emoji_shy_1.png",
+   "width": 64,
+   "height": 64
+  },
+  {
+   "id": "shy_2",
+   "name": "脸红",
+   "file": "/game/emojis/avg_emoji_shy_2.png",
+   "width": 64,
+   "height": 64
+  },
+  {
+   "id": "shy_3",
+   "name": "羞涩",
+   "file": "/game/emojis/avg_emoji_shy_3.png",
+   "width": 64,
+   "height": 64
+  },
+  {
+   "id": "shy_bubble",
+   "name": "害羞",
+   "file": "/game/emojis/avg_emoji_shy_bubble.png",
+   "width": 168,
+   "height": 168
+  },
+  {
+   "id": "sigh_1",
+   "name": "叹气",
+   "file": "/game/emojis/avg_emoji_sigh_1.png",
+   "width": 128,
+   "height": 128
+  },
+  {
+   "id": "sleepy",
+   "name": "困",
+   "file": "/game/emojis/avg_emoji_sleepy.png",
+   "width": 132,
+   "height": 132
+  },
+  {
+   "id": "speechless_1",
+   "name": "无语",
+   "file": "/game/emojis/avg_emoji_speechless_1.png",
+   "width": 32,
+   "height": 32
+  },
+  {
+   "id": "speechless_2",
+   "name": "沉默",
+   "file": "/game/emojis/avg_emoji_speechless_2.png",
+   "width": 32,
+   "height": 32
+  },
+  {
+   "id": "speechless_3",
+   "name": "汗",
+   "file": "/game/emojis/avg_emoji_speechless_3.png",
+   "width": 32,
+   "height": 32
+  },
+  {
+   "id": "speechless_bubble",
+   "name": "省略号",
+   "file": "/game/emojis/avg_emoji_speechless_bubble.png",
+   "width": 168,
+   "height": 168
+  },
+  {
+   "id": "star_1",
+   "name": "星星",
+   "file": "/game/emojis/avg_emoji_star_1.png",
+   "width": 128,
+   "height": 128
+  },
+  {
+   "id": "star_2",
+   "name": "闪耀",
+   "file": "/game/emojis/avg_emoji_star_2.png",
+   "width": 80,
+   "height": 80
+  },
+  {
+   "id": "sweaty_1",
+   "name": "流汗",
+   "file": "/game/emojis/avg_emoji_sweaty_1.png",
+   "width": 80,
+   "height": 160
+  },
+  {
+   "id": "symbol_1",
+   "name": "符号",
+   "file": "/game/emojis/avg_emoji_symbol_1.png",
+   "width": 160,
+   "height": 160
+  },
+  {
+   "id": "symbol_2",
+   "name": "符号",
+   "file": "/game/emojis/avg_emoji_symbol_2.png",
+   "width": 160,
+   "height": 160
+  },
+  {
+   "id": "think_1",
+   "name": "思考",
+   "file": "/game/emojis/avg_emoji_think_1.png",
+   "width": 36,
+   "height": 40
+  },
+  {
+   "id": "think_2",
+   "name": "琢磨",
+   "file": "/game/emojis/avg_emoji_think_2.png",
+   "width": 48,
+   "height": 44
+  },
+  {
+   "id": "think_3",
+   "name": "沉思",
+   "file": "/game/emojis/avg_emoji_think_3.png",
+   "width": 124,
+   "height": 92
+  },
+  {
+   "id": "vexation_1",
+   "name": "烦躁",
+   "file": "/game/emojis/avg_emoji_vexation_1.png",
+   "width": 128,
+   "height": 200
+  },
+  {
+   "id": "vexation_2",
+   "name": "抓狂",
+   "file": "/game/emojis/avg_emoji_vexation_2.png",
+   "width": 128,
+   "height": 200
+  }
+ ],
+ "landmarks": [
+  {
+   "id": 5,
+   "name": "洞窟",
+   "desc": "城外不远处的有名探险地。或许是个游玩的好去处？",
+   "bg": "cavern",
+   "icon": "Icon/LandMark/LandMark_005",
+   "image": "/background/LandMark_005.png",
+   "sceneImage": "/background/scenes/cavern.jpg"
+  },
+  {
+   "id": 6,
+   "name": "甜品屋",
+   "desc": "以美味闻名的连锁好店，每次光顾都可能有新品推出。",
+   "bg": "dessert_house_inside",
+   "icon": "Icon/LandMark/LandMark_006",
+   "image": "/background/LandMark_006.png",
+   "sceneImage": "/background/scenes/dessert_house_inside.jpg"
+  },
+  {
+   "id": 7,
+   "name": "集市",
+   "desc": "充满了生活气息的热闹集市，是捡漏、娱乐的良选。",
+   "bg": "ttc_market_daylight",
+   "icon": "Icon/LandMark/LandMark_007",
+   "image": "/background/LandMark_007.png",
+   "sceneImage": "/background/scenes/ttc_market_daylight.jpg"
+  },
+  {
+   "id": 8,
+   "name": "港口",
+   "desc": "货物在此流转，但也是散步、吹风的绝佳地方。",
+   "bg": "ttc_harbour_daylight",
+   "icon": "Icon/LandMark/LandMark_008",
+   "image": "/background/LandMark_008.png",
+   "sceneImage": "/background/scenes/ttc_harbour_daylight.jpg"
+  },
+  {
+   "id": 14,
+   "name": "学院",
+   "desc": "习得知识与技能的好地方。一起去回忆下学生时代吧。",
+   "bg": "wog_academy_classroom",
+   "icon": "Icon/LandMark/LandMark_014",
+   "image": "/background/LandMark_014.png",
+   "sceneImage": "/background/scenes/wog_academy_classroom.jpg"
+  },
+  {
+   "id": 17,
+   "name": "温泉度假村",
+   "desc": "在清澈的热水里将轻盈的心灵漂向远方吧。",
+   "bg": "japanese_pond_daylight",
+   "icon": "Icon/LandMark/LandMark_017",
+   "image": "/background/LandMark_017.png",
+   "sceneImage": "/background/scenes/japanese_pond_daylight.jpg"
+  },
+  {
+   "id": 18,
+   "name": "菲兰尼斯大街",
+   "desc": "在不经意的时刻，特别的惊喜就会在街角处来临。",
+   "bg": "phylanis_street_inside_daylight",
+   "icon": "Icon/LandMark/LandMark_018",
+   "image": "/background/LandMark_018.png",
+   "sceneImage": "/background/scenes/phylanis_street_inside_daylight.jpg"
+  },
+  {
+   "id": 19,
+   "name": "菲兰尼斯浴场",
+   "desc": "没过胸膛的热水有助于缓解疲劳与羞涩。",
+   "bg": "phylanis_bathing",
+   "icon": "Icon/LandMark/LandMark_019",
+   "image": "/background/LandMark_019.png",
+   "sceneImage": "/background/scenes/phylanis_bathing.jpg"
+  },
+  {
+   "id": 20,
+   "name": "因苏拉",
+   "desc": "阁楼孕育着清醒的梦想，地窖里埋葬着未说出的梦。",
+   "bg": "phylanis_alina_home_daylight",
+   "icon": "Icon/LandMark/LandMark_020",
+   "image": "/background/LandMark_020.png",
+   "sceneImage": "/background/scenes/phylanis_alina_home_daylight.jpg"
+  }
+ ],
+ "backgrounds": [
+  {
+   "id": "scene:cavern",
+   "name": "洞窟",
+   "type": "scene",
+   "file": "/background/scenes/cavern.jpg",
+   "width": 2540,
+   "height": 1800,
+   "bg": "cavern",
+   "landmarkId": 5
+  },
+  {
+   "id": "scene:dessert_house_inside",
+   "name": "甜品屋",
+   "type": "scene",
+   "file": "/background/scenes/dessert_house_inside.jpg",
+   "width": 2540,
+   "height": 1800,
+   "bg": "dessert_house_inside",
+   "landmarkId": 6
+  },
+  {
+   "id": "scene:ttc_market_daylight",
+   "name": "集市",
+   "type": "scene",
+   "file": "/background/scenes/ttc_market_daylight.jpg",
+   "width": 2540,
+   "height": 1800,
+   "bg": "ttc_market_daylight",
+   "landmarkId": 7
+  },
+  {
+   "id": "scene:ttc_harbour_daylight",
+   "name": "港口",
+   "type": "scene",
+   "file": "/background/scenes/ttc_harbour_daylight.jpg",
+   "width": 2540,
+   "height": 1800,
+   "bg": "ttc_harbour_daylight",
+   "landmarkId": 8
+  },
+  {
+   "id": "scene:wog_academy_classroom",
+   "name": "学院",
+   "type": "scene",
+   "file": "/background/scenes/wog_academy_classroom.jpg",
+   "width": 2540,
+   "height": 1800,
+   "bg": "wog_academy_classroom",
+   "landmarkId": 14
+  },
+  {
+   "id": "scene:japanese_pond_daylight",
+   "name": "温泉度假村",
+   "type": "scene",
+   "file": "/background/scenes/japanese_pond_daylight.jpg",
+   "width": 2540,
+   "height": 1800,
+   "bg": "japanese_pond_daylight",
+   "landmarkId": 17
+  },
+  {
+   "id": "scene:phylanis_street_inside_daylight",
+   "name": "菲兰尼斯大街",
+   "type": "scene",
+   "file": "/background/scenes/phylanis_street_inside_daylight.jpg",
+   "width": 2540,
+   "height": 1800,
+   "bg": "phylanis_street_inside_daylight",
+   "landmarkId": 18
+  },
+  {
+   "id": "scene:phylanis_bathing",
+   "name": "菲兰尼斯浴场",
+   "type": "scene",
+   "file": "/background/scenes/phylanis_bathing.jpg",
+   "width": 2540,
+   "height": 1800,
+   "bg": "phylanis_bathing",
+   "landmarkId": 19
+  },
+  {
+   "id": "scene:phylanis_alina_home_daylight",
+   "name": "因苏拉",
+   "type": "scene",
+   "file": "/background/scenes/phylanis_alina_home_daylight.jpg",
+   "width": 2540,
+   "height": 1800,
+   "bg": "phylanis_alina_home_daylight",
+   "landmarkId": 20
+  },
+  {
+   "id": "LandMark_001",
+   "name": "地标图 001",
+   "type": "landmark",
+   "file": "/background/LandMark_001.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_002",
+   "name": "地标图 002",
+   "type": "landmark",
+   "file": "/background/LandMark_002.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_003",
+   "name": "地标图 003",
+   "type": "landmark",
+   "file": "/background/LandMark_003.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_004",
+   "name": "地标图 004",
+   "type": "landmark",
+   "file": "/background/LandMark_004.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_005",
+   "name": "洞窟",
+   "type": "landmark",
+   "file": "/background/LandMark_005.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_006",
+   "name": "甜品屋",
+   "type": "landmark",
+   "file": "/background/LandMark_006.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_007",
+   "name": "集市",
+   "type": "landmark",
+   "file": "/background/LandMark_007.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_008",
+   "name": "港口",
+   "type": "landmark",
+   "file": "/background/LandMark_008.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_009",
+   "name": "地标图 009",
+   "type": "landmark",
+   "file": "/background/LandMark_009.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_010",
+   "name": "地标图 010",
+   "type": "landmark",
+   "file": "/background/LandMark_010.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_011",
+   "name": "地标图 011",
+   "type": "landmark",
+   "file": "/background/LandMark_011.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_012",
+   "name": "地标图 012",
+   "type": "landmark",
+   "file": "/background/LandMark_012.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_013",
+   "name": "地标图 013",
+   "type": "landmark",
+   "file": "/background/LandMark_013.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_014",
+   "name": "学院",
+   "type": "landmark",
+   "file": "/background/LandMark_014.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_015",
+   "name": "地标图 015",
+   "type": "landmark",
+   "file": "/background/LandMark_015.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_016",
+   "name": "地标图 016",
+   "type": "landmark",
+   "file": "/background/LandMark_016.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_017",
+   "name": "温泉度假村",
+   "type": "landmark",
+   "file": "/background/LandMark_017.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_018",
+   "name": "菲兰尼斯大街",
+   "type": "landmark",
+   "file": "/background/LandMark_018.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_019",
+   "name": "菲兰尼斯浴场",
+   "type": "landmark",
+   "file": "/background/LandMark_019.png",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "id": "LandMark_020",
+   "name": "因苏拉",
+   "type": "landmark",
+   "file": "/background/LandMark_020.png",
+   "width": 376,
+   "height": 288
+  }
+ ]
+}

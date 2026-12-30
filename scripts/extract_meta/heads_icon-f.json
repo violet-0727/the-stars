@@ -1,0 +1,78 @@
+{
+ "bundle": "icon-f.unity3d",
+ "items": [
+  {
+   "kind": "avatars",
+   "id": "npc10201",
+   "file": "/game/avatars/head_npc10201.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-f.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "group",
+   "file": "/game/avatars/head_group.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-f.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "12001",
+   "file": "/game/chibis/chibi_12001.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-f.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "15603",
+   "file": "/game/avatars/head_15603.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-f.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "14301",
+   "file": "/game/chibis/chibi_14301.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-f.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "14902",
+   "file": "/game/avatars/head_14902.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-f.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11502",
+   "file": "/game/avatars/head_11502.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-f.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "13503",
+   "file": "/game/avatars/head_13503.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-f.unity3d"
+  }
+ ],
+ "errors": []
+}

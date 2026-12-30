@@ -4,3 +4,11 @@ dist/
 .DS_Store
 *.ssp
 package-lock.json
+scripts/test_out/
+scripts/__pycache__/
+.android-user/
+scripts/recent_scan/
+signing/
+*.jks
+*.keystore
+keystore.properties

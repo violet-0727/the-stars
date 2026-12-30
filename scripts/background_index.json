@@ -1,0 +1,267 @@
+{
+ "updatedAt": "2026-12-23",
+ "source": "StellaSora CN Patch_Store / Persistent_Store / InstallResource",
+ "scenes": [
+  {
+   "id": "cavern",
+   "name": "洞窟",
+   "bg": "cavern",
+   "landmarkId": 5,
+   "file": "/background/scenes/cavern.jpg",
+   "bundle": "imageavg-4c.unity3d",
+   "store": "persistent",
+   "width": 2540,
+   "height": 1800
+  },
+  {
+   "id": "dessert_house_inside",
+   "name": "甜品屋",
+   "bg": "dessert_house_inside",
+   "landmarkId": 6,
+   "file": "/background/scenes/dessert_house_inside.jpg",
+   "bundle": "imageavg-6e.unity3d",
+   "store": "persistent",
+   "width": 2540,
+   "height": 1800
+  },
+  {
+   "id": "ttc_market_daylight",
+   "name": "集市",
+   "bg": "ttc_market_daylight",
+   "landmarkId": 7,
+   "file": "/background/scenes/ttc_market_daylight.jpg",
+   "bundle": "imageavg-bf.unity3d",
+   "store": "persistent",
+   "width": 2540,
+   "height": 1800
+  },
+  {
+   "id": "ttc_harbour_daylight",
+   "name": "港口",
+   "bg": "ttc_harbour_daylight",
+   "landmarkId": 8,
+   "file": "/background/scenes/ttc_harbour_daylight.jpg",
+   "bundle": "imageavg-24.unity3d",
+   "store": "persistent",
+   "width": 2540,
+   "height": 1800
+  },
+  {
+   "id": "wog_academy_classroom",
+   "name": "学院",
+   "bg": "wog_academy_classroom",
+   "landmarkId": 14,
+   "file": "/background/scenes/wog_academy_classroom.jpg",
+   "bundle": "imageavg-91.unity3d",
+   "store": "persistent",
+   "width": 2540,
+   "height": 1800
+  },
+  {
+   "id": "japanese_pond_daylight",
+   "name": "温泉度假村",
+   "bg": "japanese_pond_daylight",
+   "landmarkId": 17,
+   "file": "/background/scenes/japanese_pond_daylight.jpg",
+   "bundle": "imageavg-a4.unity3d",
+   "store": "persistent",
+   "width": 2540,
+   "height": 1800
+  },
+  {
+   "id": "phylanis_street_inside_daylight",
+   "name": "菲兰尼斯大街",
+   "bg": "phylanis_street_inside_daylight",
+   "landmarkId": 18,
+   "file": "/background/scenes/phylanis_street_inside_daylight.jpg",
+   "bundle": "imageavg-59.unity3d",
+   "store": "install",
+   "width": 2540,
+   "height": 1800
+  },
+  {
+   "id": "phylanis_bathing",
+   "name": "菲兰尼斯浴场",
+   "bg": "phylanis_bathing",
+   "landmarkId": 19,
+   "file": "/background/scenes/phylanis_bathing.jpg",
+   "bundle": "imageavg-29.unity3d",
+   "store": "install",
+   "width": 2540,
+   "height": 1800
+  },
+  {
+   "id": "phylanis_alina_home_daylight",
+   "name": "因苏拉",
+   "bg": "phylanis_alina_home_daylight",
+   "landmarkId": 20,
+   "file": "/background/scenes/phylanis_alina_home_daylight.jpg",
+   "bundle": "imageavg-37.unity3d",
+   "store": "persistent",
+   "width": 2540,
+   "height": 1800
+  }
+ ],
+ "landmarks": [
+  {
+   "name": "LandMark_001",
+   "file": "/background/LandMark_001.png",
+   "bundle": "icon-e.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_002",
+   "file": "/background/LandMark_002.png",
+   "bundle": "icon-8.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_003",
+   "file": "/background/LandMark_003.png",
+   "bundle": "icon-1.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_004",
+   "file": "/background/LandMark_004.png",
+   "bundle": "icon-8.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_005",
+   "file": "/background/LandMark_005.png",
+   "bundle": "icon-6.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_006",
+   "file": "/background/LandMark_006.png",
+   "bundle": "icon-6.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_007",
+   "file": "/background/LandMark_007.png",
+   "bundle": "icon-9.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_008",
+   "file": "/background/LandMark_008.png",
+   "bundle": "icon-8.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_009",
+   "file": "/background/LandMark_009.png",
+   "bundle": "icon-d.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_010",
+   "file": "/background/LandMark_010.png",
+   "bundle": "icon-e.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_011",
+   "file": "/background/LandMark_011.png",
+   "bundle": "icon-a.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_012",
+   "file": "/background/LandMark_012.png",
+   "bundle": "icon-b.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_013",
+   "file": "/background/LandMark_013.png",
+   "bundle": "icon-5.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_014",
+   "file": "/background/LandMark_014.png",
+   "bundle": "icon-8.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_015",
+   "file": "/background/LandMark_015.png",
+   "bundle": "icon-d.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_016",
+   "file": "/background/LandMark_016.png",
+   "bundle": "icon-8.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_017",
+   "file": "/background/LandMark_017.png",
+   "bundle": "icon-9.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_018",
+   "file": "/background/LandMark_018.png",
+   "bundle": "icon-2.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_019",
+   "file": "/background/LandMark_019.png",
+   "bundle": "icon-d.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  },
+  {
+   "name": "LandMark_020",
+   "file": "/background/LandMark_020.png",
+   "bundle": "icon-0.unity3d",
+   "store": "patch",
+   "width": 376,
+   "height": 288
+  }
+ ]
+}

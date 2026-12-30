@@ -1,0 +1,330 @@
+{
+ "bundle": "ui_avg.unity3d",
+ "items": [
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_flurry_3",
+   "emojiId": "flurry_3",
+   "file": "/game/emojis/avg_emoji_flurry_3.png",
+   "width": 64,
+   "height": 64,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_sigh_1",
+   "emojiId": "sigh_1",
+   "file": "/game/emojis/avg_emoji_sigh_1.png",
+   "width": 128,
+   "height": 128,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_angry_4",
+   "emojiId": "angry_4",
+   "file": "/game/emojis/avg_emoji_angry_4.png",
+   "width": 128,
+   "height": 128,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_vexation_1",
+   "emojiId": "vexation_1",
+   "file": "/game/emojis/avg_emoji_vexation_1.png",
+   "width": 128,
+   "height": 200,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_shy_1",
+   "emojiId": "shy_1",
+   "file": "/game/emojis/avg_emoji_shy_1.png",
+   "width": 64,
+   "height": 64,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_think_3",
+   "emojiId": "think_3",
+   "file": "/game/emojis/avg_emoji_think_3.png",
+   "width": 124,
+   "height": 92,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_resentful",
+   "emojiId": "resentful",
+   "file": "/game/emojis/avg_emoji_resentful.png",
+   "width": 196,
+   "height": 224,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_shy_2",
+   "emojiId": "shy_2",
+   "file": "/game/emojis/avg_emoji_shy_2.png",
+   "width": 64,
+   "height": 64,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_exclamation",
+   "emojiId": "exclamation",
+   "file": "/game/emojis/avg_emoji_exclamation.png",
+   "width": 160,
+   "height": 160,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_shock",
+   "emojiId": "shock",
+   "file": "/game/emojis/avg_emoji_shock.png",
+   "width": 160,
+   "height": 160,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_star_2",
+   "emojiId": "star_2",
+   "file": "/game/emojis/avg_emoji_star_2.png",
+   "width": 80,
+   "height": 80,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_speechless_3",
+   "emojiId": "speechless_3",
+   "file": "/game/emojis/avg_emoji_speechless_3.png",
+   "width": 32,
+   "height": 32,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_star_1",
+   "emojiId": "star_1",
+   "file": "/game/emojis/avg_emoji_star_1.png",
+   "width": 128,
+   "height": 128,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_flurry_2",
+   "emojiId": "flurry_2",
+   "file": "/game/emojis/avg_emoji_flurry_2.png",
+   "width": 64,
+   "height": 64,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_think_1",
+   "emojiId": "think_1",
+   "file": "/game/emojis/avg_emoji_think_1.png",
+   "width": 36,
+   "height": 40,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_flower2",
+   "emojiId": "flower2",
+   "file": "/game/emojis/avg_emoji_flower2.png",
+   "width": 132,
+   "height": 128,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_shy_3",
+   "emojiId": "shy_3",
+   "file": "/game/emojis/avg_emoji_shy_3.png",
+   "width": 64,
+   "height": 64,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_music",
+   "emojiId": "music",
+   "file": "/game/emojis/avg_emoji_music.png",
+   "width": 128,
+   "height": 128,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_flurry_1",
+   "emojiId": "flurry_1",
+   "file": "/game/emojis/avg_emoji_flurry_1.png",
+   "width": 64,
+   "height": 64,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_happy_3",
+   "emojiId": "happy_3",
+   "file": "/game/emojis/avg_emoji_happy_3.png",
+   "width": 128,
+   "height": 128,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_sweaty_1",
+   "emojiId": "sweaty_1",
+   "file": "/game/emojis/avg_emoji_sweaty_1.png",
+   "width": 80,
+   "height": 160,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_symbol_1",
+   "emojiId": "symbol_1",
+   "file": "/game/emojis/avg_emoji_symbol_1.png",
+   "width": 160,
+   "height": 160,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_sleepy",
+   "emojiId": "sleepy",
+   "file": "/game/emojis/avg_emoji_sleepy.png",
+   "width": 132,
+   "height": 132,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_awkward_1",
+   "emojiId": "awkward_1",
+   "file": "/game/emojis/avg_emoji_awkward_1.png",
+   "width": 64,
+   "height": 160,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_question",
+   "emojiId": "question",
+   "file": "/game/emojis/avg_emoji_question.png",
+   "width": 160,
+   "height": 160,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_attention_4",
+   "emojiId": "attention_4",
+   "file": "/game/emojis/avg_emoji_attention_4.png",
+   "width": 128,
+   "height": 128,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_speechless_2",
+   "emojiId": "speechless_2",
+   "file": "/game/emojis/avg_emoji_speechless_2.png",
+   "width": 32,
+   "height": 32,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_think_2",
+   "emojiId": "think_2",
+   "file": "/game/emojis/avg_emoji_think_2.png",
+   "width": 48,
+   "height": 44,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_symbol_2",
+   "emojiId": "symbol_2",
+   "file": "/game/emojis/avg_emoji_symbol_2.png",
+   "width": 160,
+   "height": 160,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_idea_1",
+   "emojiId": "idea_1",
+   "file": "/game/emojis/avg_emoji_idea_1.png",
+   "width": 128,
+   "height": 128,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_speechless_1",
+   "emojiId": "speechless_1",
+   "file": "/game/emojis/avg_emoji_speechless_1.png",
+   "width": 32,
+   "height": 32,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_speechless_bubble",
+   "emojiId": "speechless_bubble",
+   "file": "/game/emojis/avg_emoji_speechless_bubble.png",
+   "width": 168,
+   "height": 168,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_shy_bubble",
+   "emojiId": "shy_bubble",
+   "file": "/game/emojis/avg_emoji_shy_bubble.png",
+   "width": 168,
+   "height": 168,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_flower1",
+   "emojiId": "flower1",
+   "file": "/game/emojis/avg_emoji_flower1.png",
+   "width": 84,
+   "height": 80,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_love_1",
+   "emojiId": "love_1",
+   "file": "/game/emojis/avg_emoji_love_1.png",
+   "width": 128,
+   "height": 128,
+   "sourceBundle": "ui_avg.unity3d"
+  },
+  {
+   "kind": "emojis",
+   "id": "avg_emoji_vexation_2",
+   "emojiId": "vexation_2",
+   "file": "/game/emojis/avg_emoji_vexation_2.png",
+   "width": 128,
+   "height": 200,
+   "sourceBundle": "ui_avg.unity3d"
+  }
+ ],
+ "errors": []
+}

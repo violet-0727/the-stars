@@ -1,0 +1,105 @@
+{
+ "bundle": "icon-e.unity3d",
+ "items": [
+  {
+   "kind": "avatars",
+   "id": "11602",
+   "file": "/game/avatars/head_11602.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "14501",
+   "file": "/game/avatars/head_14501.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "14002",
+   "file": "/game/avatars/head_14002.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "npc22301",
+   "file": "/game/avatars/head_npc22301.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "10802",
+   "file": "/game/avatars/head_10802.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "12602",
+   "file": "/game/avatars/head_12602.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "10301",
+   "file": "/game/chibis/chibi_10301.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "12301",
+   "file": "/game/chibis/chibi_12301.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "anonymity",
+   "file": "/game/avatars/head_anonymity.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "10701",
+   "file": "/game/chibis/chibi_10701.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-e.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "14201",
+   "file": "/game/avatars/head_14201.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-e.unity3d"
+  }
+ ],
+ "errors": []
+}

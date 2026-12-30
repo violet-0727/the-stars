@@ -1,0 +1,96 @@
+{
+ "bundle": "icon-5.unity3d",
+ "items": [
+  {
+   "kind": "avatars",
+   "id": "13611",
+   "file": "/game/avatars/head_13611.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-5.unity3d"
+  },
+  {
+   "kind": "chibis",
+   "id": "13401",
+   "file": "/game/chibis/chibi_13401.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-5.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "10304",
+   "file": "/game/avatars/head_10304.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-5.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11901",
+   "file": "/game/avatars/head_11901.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-5.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "12702",
+   "file": "/game/avatars/head_12702.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-5.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11401",
+   "file": "/game/avatars/head_11401.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-5.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "14202",
+   "file": "/game/avatars/head_14202.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-5.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "13901",
+   "file": "/game/avatars/head_13901.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-5.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "16001",
+   "file": "/game/avatars/head_16001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-5.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "14701",
+   "file": "/game/avatars/head_14701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-5.unity3d"
+  }
+ ],
+ "errors": []
+}

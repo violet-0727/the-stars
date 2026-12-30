@@ -1,0 +1,37 @@
+{
+ "bundle": "icon-6.unity3d",
+ "sourceStore": "patch",
+ "items": [
+  {
+   "kind": "avatars",
+   "id": "13304",
+   "file": "/game/avatars/head_13304.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d",
+   "sourceStore": "patch"
+  },
+  {
+   "kind": "avatars",
+   "id": "16102",
+   "file": "/game/avatars/head_16102.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d",
+   "sourceStore": "patch"
+  },
+  {
+   "kind": "chibis",
+   "id": "16601",
+   "file": "/game/chibis/chibi_16601.png",
+   "variant": "Q",
+   "width": 512,
+   "height": 512,
+   "sourceBundle": "icon-6.unity3d",
+   "sourceStore": "patch"
+  }
+ ],
+ "errors": []
+}

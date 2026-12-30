@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
-import { ProjectData, ChatMessage, AppSettings } from '../types';
+import React, { useEffect, useRef, useState } from 'react';
+import { ProjectData, ChatMessage } from '../types';
+import { isNativeAndroid } from '../platform/nativeHost';
+import { shareUtf8FileAndroid } from '../platform/androidProjectFile';
+import { installChatImageFallback } from '../imageUtils';
 
 interface ScreenshotPanelProps {
   projectData: ProjectData;
@@ -10,9 +13,12 @@ interface ScreenshotPanelProps {
 export default function ScreenshotPanel({ projectData, activeContactId, downloadPath }: ScreenshotPanelProps) {
   const [selectedIndices, setSelectedIndices] = useState<Set<number>>(new Set());
   const [saved, setSaved] = useState(false);
+  const screenshotMessagesRef = useRef<HTMLDivElement>(null);
 
   const contact = activeContactId ? projectData.contacts.find(c => c.id === activeContactId) : null;
   const messages: ChatMessage[] = activeContactId ? (projectData.chats[activeContactId] || []) : [];
+
+  useEffect(() => installChatImageFallback(screenshotMessagesRef.current), [projectData, activeContactId]);
 
   if (!activeContactId || !contact) {
     return (
@@ -85,6 +91,17 @@ export default function ScreenshotPanel({ projectData, activeContactId, download
       }
     }
 
+    if (isNativeAndroid()) {
+      try {
+        await shareUtf8FileAndroid(fileName, jsonStr);
+        setSaved(true);
+        setTimeout(() => setSaved(false), 2000);
+        return;
+      } catch (e) {
+        console.error('Android 分享失败:', e);
+      }
+    }
+
     // Fallback: browser download
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -126,7 +143,7 @@ export default function ScreenshotPanel({ projectData, activeContactId, download
       </div>
 
       {/* Messages with checkboxes */}
-      <div className="screenshot-messages">
+      <div className="screenshot-messages" ref={screenshotMessagesRef}>
         {messages.map((msg, idx) => {
           const isSelected = selectedIndices.has(idx);
           return (

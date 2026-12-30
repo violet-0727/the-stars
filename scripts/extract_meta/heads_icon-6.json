@@ -1,0 +1,87 @@
+{
+ "bundle": "icon-6.unity3d",
+ "items": [
+  {
+   "kind": "avatars",
+   "id": "11202",
+   "file": "/game/avatars/head_11202.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11104",
+   "file": "/game/avatars/head_11104.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11001",
+   "file": "/game/avatars/head_11001.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "11203",
+   "file": "/game/avatars/head_11203.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "15701",
+   "file": "/game/avatars/head_15701.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "10703",
+   "file": "/game/avatars/head_10703.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "15602",
+   "file": "/game/avatars/head_15602.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "16201",
+   "file": "/game/avatars/head_16201.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d"
+  },
+  {
+   "kind": "avatars",
+   "id": "10704",
+   "file": "/game/avatars/head_10704.png",
+   "variant": "S",
+   "width": 256,
+   "height": 256,
+   "sourceBundle": "icon-6.unity3d"
+  }
+ ],
+ "errors": []
+}
